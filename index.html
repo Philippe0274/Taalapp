@@ -3,590 +3,593 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#23134d">
+<meta name="theme-color" content="#2b1273">
 <title>Taalmaatje</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Nunito,system-ui,sans-serif;font-weight:700;color:#23134d;background:#d9f4ff;min-height:100vh;padding:20px 18px calc(110px + env(safe-area-inset-bottom))}
-body.w{background:#ffe3ec}body.q{background:#e7ddff}body.i{background:#fff1c2}
-main{max-width:430px;margin:auto;display:flex;flex-direction:column;gap:16px}
-.card{background:#fff;border-radius:26px;padding:18px;text-align:center}
-.hi{display:flex;gap:14px;align-items:center;text-align:left;font-size:1.2rem;font-weight:900}
-.pills{display:flex;justify-content:space-between;gap:8px}.pills b{background:#fff;border-radius:14px;padding:8px 14px}.pills b+b{background:#ffcf33}
-.word{font-size:2.4rem;font-weight:900;margin:10px 0;overflow-wrap:anywhere}
-button{font:900 1.05rem Nunito,system-ui,sans-serif;color:#23134d;border:0;border-radius:18px;min-height:56px;width:100%;background:#ffcf33;box-shadow:0 6px 0 #b28a00;cursor:pointer;padding:10px}
-button:active{transform:translateY(4px);box-shadow:none}
-.alt{background:#fff;box-shadow:0 6px 0 #a998d6}.go{background:#ff7a59;box-shadow:0 6px 0 #b9432a}
-.ok{background:#2fbf71;box-shadow:0 6px 0 #1b7a48}.no{background:#ff8f8f;box-shadow:0 6px 0 #a33}
-.row{display:flex;gap:12px}
-.mic{width:120px;height:120px;border-radius:60px;align-self:center;border:10px solid #ffb59f;font-size:3rem}
-.fb{min-height:1.5em;text-align:center}.fb span{display:inline-block;padding:2px 8px;border-radius:8px;margin:2px;background:#ff8f8f}.fb span.g{background:#7fe0a8}
-.bar{height:16px;border-radius:9px;background:#e8e0ff;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#2fbf71}
-.step{display:flex;gap:14px;align-items:center;background:none;box-shadow:none;text-align:left}
-.step i{width:66px;height:66px;border-radius:33px;background:#fff;box-shadow:0 6px 0 #23134d;display:flex;align-items:center;justify-content:center;font:900 1.7rem Nunito,sans-serif;flex-shrink:0}
-.step.done i{background:#2fbf71}.step.cur i{background:#ffcf33}.step small{display:block;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid button{border:3px solid #23134d;box-shadow:none;background:#fff;font-size:.95rem}.grid .sel{background:#ffcf33}.grid.t .sel{background:#7fe0a8}
-nav{position:fixed;bottom:8px;left:8px;right:8px;max-width:430px;margin:auto;background:#fff;border-radius:22px;display:flex;gap:6px;padding:8px}
-nav:empty{display:none}
-nav button{background:#fff;box-shadow:none;font-size:.8rem;min-height:48px;padding:4px}nav button.on{background:#23134d;color:#fff}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:700;color:#fff;background:linear-gradient(170deg,#2b1273,#140a3d 60%,#0d0830) fixed;min-height:100vh;padding:20px 16px calc(112px + env(safe-area-inset-bottom))}
+main{max-width:430px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.card{background:#ffffff14;border:1px solid #ffffff29;border-radius:22px;padding:16px;text-align:center}
+.hi{display:flex;gap:12px;align-items:center;font-size:1.15rem;font-weight:900}
+.logo{border-radius:22%;object-fit:cover;flex-shrink:0}.center{align-self:center}
+.gold{color:#ffd24a}.word{font-size:2.4rem;font-weight:900;margin:8px 0;overflow-wrap:anywhere}
+button{font:900 1.02rem Nunito,system-ui,sans-serif;color:#1c0d52;background:linear-gradient(#ffd75e,#ffab1f);border:0;border-radius:18px;min-height:54px;width:100%;padding:10px;box-shadow:0 5px 0 #0006;cursor:pointer}
+button:active{transform:translateY(3px)}button:disabled{cursor:default}
+.alt{background:#3a2490;color:#fff;border:1px solid #ffffff47}
+.sel{background:#ffd24a;color:#1c0d52}.ok{background:#3ee08f;color:#0d0830}.no{background:#ff8f8f;color:#0d0830}
+.row{display:flex;gap:10px}.g2,.g3{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g3 button{font-size:.88rem;padding:6px;overflow-wrap:anywhere}.cards button{height:92px}
+.mic{width:120px;height:120px;border-radius:60px;align-self:center;border:10px solid #ffd24a55;background:#ffbd2e;font-size:3rem}
+.fb{min-height:1.5em;text-align:center}.fb span{display:inline-block;padding:2px 8px;border-radius:8px;margin:2px;background:#ff8f8f;color:#0d0830}.fb span.g{background:#3ee08f}
+.bar{height:10px;border-radius:6px;background:#ffffff29;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3ee08f,#ffd24a)}
+.hero{background:linear-gradient(135deg,#7b2ff7,#e0399b)}.hero h2{margin:6px 0 12px}
+.tile{background:#ffffff14;color:#fff;border:1px solid #ffffff29;text-align:left;padding:14px}.tile i{display:block;font-size:2rem;font-style:normal}.tile small{display:block;font-size:.8rem}
+.text{font-size:1.25rem;line-height:1.7;text-align:left}.text span{cursor:pointer}.text .on{background:#ffd24a;color:#1c0d52;border-radius:6px}
+nav{position:fixed;bottom:8px;left:8px;right:8px;max-width:430px;margin:auto;background:#23135f;border-radius:22px;display:flex;gap:4px;padding:6px}nav:empty{display:none}
+nav button{background:none;color:#fff;box-shadow:none;font-size:.7rem;padding:4px 0}nav button.on{background:#ffd24a;color:#1c0d52}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <nav id="nav"></nav>
 <script>
-const RAW=`het huis|la maison|the house|la casa|a casa|
-de hond|le chien|the dog|el perro|o cão|o cachorro
-het brood|le pain|the bread|el pan|o pão|
-de tafel|la table|the table|la mesa|a mesa|
-het boek|le livre|the book|el libro|o livro|
-hallo|bonjour|hello|hola|olá|
-dank je|merci|thank you|gracias|obrigado|
-de kat|le chat|the cat|el gato|o gato|
-het water|l'eau (f)|the water|el agua (f)|a água|
-de stoel|la chaise|the chair|la silla|a cadeira|
-de auto|la voiture|the car|el coche|o carro|
-eten|manger|to eat|comer|comer|
-de deur|la porte|the door|la puerta|a porta|
-de zon|le soleil|the sun|el sol|o sol|
-de melk|le lait|the milk|la leche|o leite|
-het raam|la fenêtre|the window|la ventana|a janela|
-de appel|la pomme|the apple|la manzana|a maçã|
-drinken|boire|to drink|beber|beber|
-de trein|le train|the train|el tren|o comboio|o trem
-de school|l'école (f)|the school|la escuela|a escola|
-het bed|le lit|the bed|la cama|a cama|
-de bus|le bus|the bus|el autobús|o autocarro|o ônibus
-ja|oui|yes|sí|sim|
-nee|non|no|no|não|
-de maan|la lune|the moon|la luna|a lua|
-de boom|l'arbre (m)|the tree|el árbol|a árvore|
-de bloem|la fleur|the flower|la flor|a flor|
-de straat|la rue|the street|la calle|a rua|
-de stad|la ville|the city|la ciudad|a cidade|
-slapen|dormir|to sleep|dormir|dormir|
-de kaas|le fromage|the cheese|el queso|o queijo|
-het ei|l'œuf (m)|the egg|el huevo|o ovo|
-de vis|le poisson|the fish|el pescado|o peixe|
-het vlees|la viande|the meat|la carne|a carne|
-de koffie|le café|the coffee|el café|o café|
-tot ziens|au revoir|goodbye|adiós|adeus|tchau
-de telefoon|le téléphone|the phone|el teléfono|o telemóvel|o celular
-de sleutel|la clé|the key|la llave|a chave|
-het geld|l'argent (m)|the money|el dinero|o dinheiro|
-de winkel|le magasin|the shop|la tienda|a loja|
-het station|la gare|the station|la estación|a estação|
-spreken|parler|to speak|hablar|falar|
-de man|l'homme (m)|the man|el hombre|o homem|
-de vrouw|la femme|the woman|la mujer|a mulher|
-het kind|l'enfant (m)|the child|el niño|a criança|
-de vriend|l'ami (m)|the friend|el amigo|o amigo|
-de moeder|la mère|the mother|la madre|a mãe|
-de vader|le père|the father|el padre|o pai|
-lezen|lire|to read|leer|ler|
-de hand|la main|the hand|la mano|a mão|
-het hoofd|la tête|the head|la cabeza|a cabeça|
-het oog|l'œil (m)|the eye|el ojo|o olho|
-de mond|la bouche|the mouth|la boca|a boca|
-de voet|le pied|the foot|el pie|o pé|
-schrijven|écrire|to write|escribir|escrever|
-het hemd|la chemise|the shirt|la camisa|a camisa|
-de schoen|la chaussure|the shoe|el zapato|o sapato|
-de jas|le manteau|the coat|el abrigo|o casaco|
-de hoed|le chapeau|the hat|el sombrero|o chapéu|
-de tas|le sac|the bag|el bolso|a mala|a bolsa
-groot|grand|big|grande|grande|
-klein|petit|small|pequeño|pequeno|
-de zee|la mer|the sea|el mar (m)|o mar|
-de berg|la montagne|the mountain|la montaña|a montanha|
-de rivier|la rivière|the river|el río|o rio|
-het strand|la plage|the beach|la playa|a praia|
-de regen|la pluie|the rain|la lluvia|a chuva|
-de sneeuw|la neige|the snow|la nieve|a neve|
-goed|bon|good|bueno|bom|
-de keuken|la cuisine|the kitchen|la cocina|a cozinha|
-de badkamer|la salle de bain|the bathroom|el baño|a casa de banho|o banheiro
-de tuin|le jardin|the garden|el jardín|o jardim|
-de lamp|la lampe|the lamp|la lámpara|o candeeiro|a luminária
-het glas|le verre|the glass|el vaso|o copo|
-het bord|l'assiette (f)|the plate|el plato|o prato|
-de vork|la fourchette|the fork|el tenedor|o garfo|
-het mes|le couteau|the knife|el cuchillo|a faca|
-lopen|marcher|to walk|caminar|andar|
-kopen|acheter|to buy|comprar|comprar|
-het ziekenhuis|l'hôpital (m)|the hospital|el hospital|o hospital|
-de dokter|le médecin|the doctor|el médico|o médico|
-de apotheek|la pharmacie|the pharmacy|la farmacia|a farmácia|
-de bank|la banque|the bank|el banco|o banco|
-het hotel|l'hôtel (m)|the hotel|el hotel|o hotel|
-het vliegtuig|l'avion (m)|the plane|el avión|o avião|
-de fiets|le vélo|the bicycle|la bicicleta|a bicicleta|
-vandaag|aujourd'hui|today|hoy|hoje|
-morgen|demain|tomorrow|mañana|amanhã|
-de dag|le jour|the day|el día|o dia|
-de nacht|la nuit|the night|la noche|a noite|
-de week|la semaine|the week|la semana|a semana|
-het jaar|l'année (f)|the year|el año|o ano|
-de klok|l'horloge (f)|the clock|el reloj|o relógio|
-werken|travailler|to work|trabajar|trabalhar|
-het werk|le travail|the work|el trabajo|o trabalho|
-de brief|la lettre|the letter|la carta|a carta|
-de krant|le journal|the newspaper|el periódico|o jornal|
-de markt|le marché|the market|el mercado|o mercado|
-de wijn|le vin|the wine|el vino|o vinho|
-de tuinman|le jardinier|the gardener|el jardinero|o jardineiro|
-de arm|le bras|the arm|el brazo|o braço|
-het been|la jambe|the leg|la pierna|a perna|
-de neus|le nez|the nose|la nariz|o nariz|
-het oor|l'oreille (f)|the ear|la oreja|a orelha|
-de tand|la dent|the tooth|el diente|o dente|
-de tong|la langue|the tongue|la lengua|a língua|
-de vinger|le doigt|the finger|el dedo|o dedo|
-de rug|le dos|the back|la espalda|as costas (f)|
-de buik|le ventre|the belly|la barriga|a barriga|
-het hart|le cœur|the heart|el corazón|o coração|
-de knie|le genou|the knee|la rodilla|o joelho|
-de schouder|l'épaule (f)|the shoulder|el hombro|o ombro|
-de nek|le cou|the neck|el cuello|o pescoço|
-de huid|la peau|the skin|la piel|a pele|
-het bloed|le sang|the blood|la sangre|o sangue|
-de broer|le frère|the brother|el hermano|o irmão|
-de zus|la sœur|the sister|la hermana|a irmã|
-de zoon|le fils|the son|el hijo|o filho|
-de dochter|la fille|the daughter|la hija|a filha|
-de opa|le grand-père|the grandfather|el abuelo|o avô|
-de oma|la grand-mère|the grandmother|la abuela|a avó|
-de oom|l'oncle (m)|the uncle|el tío|o tio|
-de tante|la tante|the aunt|la tía|a tia|
-de neef|le cousin|the cousin|el primo|o primo|
-de baby|le bébé|the baby|el bebé|o bebé|o bebê
-de familie|la famille|the family|la familia|a família|
-de buurman|le voisin|the neighbour|el vecino|o vizinho|
-de leraar|le professeur|the teacher|el profesor|o professor|
-de leerling|l'élève (m)|the pupil|el alumno|o aluno|
-de bakker|le boulanger|the baker|el panadero|o padeiro|
-de slager|le boucher|the butcher|el carnicero|o talhante|o açougueiro
-de kok|le cuisinier|the cook|el cocinero|o cozinheiro|
-de ober|le serveur|the waiter|el camarero|o empregado|o garçom
-de politieagent|le policier|the police officer|el policía|o polícia|o policial
-de brandweerman|le pompier|the firefighter|el bombero|o bombeiro|
-de boer|le fermier|the farmer|el granjero|o agricultor|
-de kapper|le coiffeur|the hairdresser|el peluquero|o cabeleireiro|
-de koning|le roi|the king|el rey|o rei|
-de koningin|la reine|the queen|la reina|a rainha|
-de gast|l'invité (m)|the guest|el invitado|o convidado|
-het paard|le cheval|the horse|el caballo|o cavalo|
-de koe|la vache|the cow|la vaca|a vaca|
-het varken|le cochon|the pig|el cerdo|o porco|
-het schaap|le mouton|the sheep|la oveja|a ovelha|
-de geit|la chèvre|the goat|la cabra|a cabra|
-de kip|la poule|the chicken|la gallina|a galinha|
-de eend|le canard|the duck|el pato|o pato|
-de vogel|l'oiseau (m)|the bird|el pájaro|o pássaro|
-de muis|la souris|the mouse|el ratón|o rato|o camundongo
-het konijn|le lapin|the rabbit|el conejo|o coelho|
-de leeuw|le lion|the lion|el león|o leão|
-de tijger|le tigre|the tiger|el tigre|o tigre|
-de olifant|l'éléphant (m)|the elephant|el elefante|o elefante|
-de aap|le singe|the monkey|el mono|o macaco|
-de beer|l'ours (m)|the bear|el oso|o urso|
-de wolf|le loup|the wolf|el lobo|o lobo|
-de vos|le renard|the fox|el zorro|a raposa|
-de slang|le serpent|the snake|la serpiente|a cobra|
-de kikker|la grenouille|the frog|la rana|a rã|o sapo
-de bij|l'abeille (f)|the bee|la abeja|a abelha|
-de vlinder|le papillon|the butterfly|la mariposa|a borboleta|
-de spin|l'araignée (f)|the spider|la araña|a aranha|
-de ezel|l'âne (m)|the donkey|el burro|o burro|
-de banaan|la banane|the banana|el plátano|a banana|
-de sinaasappel|l'orange (f)|the orange|la naranja|a laranja|
-de peer|la poire|the pear|la pera|a pera|
-de aardbei|la fraise|the strawberry|la fresa|o morango|
-de citroen|le citron|the lemon|el limón|o limão|
-de kers|la cerise|the cherry|la cereza|a cereja|
-de perzik|la pêche|the peach|el melocotón|o pêssego|
-de meloen|le melon|the melon|el melón|o melão|
-de ananas|l'ananas (m)|the pineapple|la piña|o ananás|o abacaxi
-de tomaat|la tomate|the tomato|el tomate|o tomate|
-de aardappel|la pomme de terre|the potato|la patata|a batata|
-de wortel|la carotte|the carrot|la zanahoria|a cenoura|
-de ui|l'oignon (m)|the onion|la cebolla|a cebola|
-de knoflook|l'ail (m)|the garlic|el ajo|o alho|
-de sla|la salade|the lettuce|la lechuga|a alface|
-de komkommer|le concombre|the cucumber|el pepino|o pepino|
-de paddenstoel|le champignon|the mushroom|la seta|o cogumelo|
-de rijst|le riz|the rice|el arroz|o arroz|
-de soep|la soupe|the soup|la sopa|a sopa|
-de boter|le beurre|the butter|la mantequilla|a manteiga|
-de suiker|le sucre|the sugar|el azúcar|o açúcar|
-het zout|le sel|the salt|la sal|o sal|
-de peper|le poivre|the pepper|la pimienta|a pimenta|
-de olie|l'huile (f)|the oil|el aceite|o azeite|
-de honing|le miel|the honey|la miel|o mel|
-de taart|le gâteau|the cake|la tarta|o bolo|
-het ijsje|la glace|the ice cream|el helado|o gelado|o sorvete
-de chocolade|le chocolat|the chocolate|el chocolate|o chocolate|
-het koekje|le biscuit|the biscuit|la galleta|a bolacha|o biscoito
-de thee|le thé|the tea|el té|o chá|
-het bier|la bière|the beer|la cerveza|a cerveja|
-het sap|le jus|the juice|el zumo|o sumo|o suco
-het ontbijt|le petit-déjeuner|the breakfast|el desayuno|o pequeno-almoço|o café da manhã
-de lunch|le déjeuner|the lunch|el almuerzo|o almoço|
-het avondeten|le dîner|the dinner|la cena|o jantar|
-de maaltijd|le repas|the meal|la comida|a refeição|
-het restaurant|le restaurant|the restaurant|el restaurante|o restaurante|
-de rekening|l'addition (f)|the bill|la cuenta|a conta|
-de lepel|la cuillère|the spoon|la cuchara|a colher|
-de kop|la tasse|the cup|la taza|a chávena|a xícara
-de fles|la bouteille|the bottle|la botella|a garrafa|
-de pan|la casserole|the pan|la olla|a panela|
-de oven|le four|the oven|el horno|o forno|
-de koelkast|le frigo|the fridge|la nevera|o frigorífico|a geladeira
-de kamer|la chambre|the room|la habitación|o quarto|
-de muur|le mur|the wall|la pared|a parede|
-het dak|le toit|the roof|el tejado|o telhado|
-de vloer|le sol|the floor|el suelo|o chão|
-de trap|l'escalier (m)|the stairs|la escalera|a escada|
-de kast|l'armoire (f)|the cupboard|el armario|o armário|
-de zetel|le canapé|the sofa|el sofá|o sofá|
-de spiegel|le miroir|the mirror|el espejo|o espelho|
-het gordijn|le rideau|the curtain|la cortina|a cortina|
-het tapijt|le tapis|the carpet|la alfombra|o tapete|
-het kussen|le coussin|the cushion|el cojín|a almofada|
-het deken|la couverture|the blanket|la manta|o cobertor|
-de handdoek|la serviette|the towel|la toalla|a toalha|
-de zeep|le savon|the soap|el jabón|o sabão|o sabonete
-de douche|la douche|the shower|la ducha|o duche|o chuveiro
-de tandenborstel|la brosse à dents|the toothbrush|el cepillo de dientes|a escova de dentes|
-de kam|le peigne|the comb|el peine|o pente|
-de televisie|la télévision|the television|la televisión|a televisão|
-de computer|l'ordinateur (m)|the computer|el ordenador|o computador|
-het scherm|l'écran (m)|the screen|la pantalla|o ecrã|a tela
-het toetsenbord|le clavier|the keyboard|el teclado|o teclado|
-de foto|la photo|the photo|la foto|a foto|
-de camera|l'appareil photo (m)|the camera|la cámara|a câmara|a câmera
-de pen|le stylo|the pen|el bolígrafo|a caneta|
-het potlood|le crayon|the pencil|el lápiz|o lápis|
-het papier|le papier|the paper|el papel|o papel|
-het schrift|le cahier|the notebook|el cuaderno|o caderno|
-de schaar|les ciseaux (m)|the scissors|las tijeras|a tesoura|
-de doos|la boîte|the box|la caja|a caixa|
-het cadeau|le cadeau|the gift|el regalo|o presente|
-de paraplu|le parapluie|the umbrella|el paraguas|o guarda-chuva|
-de bril|les lunettes (f)|the glasses|las gafas|os óculos|
-het horloge|la montre|the watch|el reloj de pulsera|o relógio de pulso|
-de ring|la bague|the ring|el anillo|o anel|
-de broek|le pantalon|the trousers|el pantalón|as calças (f)|a calça
-de rok|la jupe|the skirt|la falda|a saia|
-de jurk|la robe|the dress|el vestido|o vestido|
-de trui|le pull|the sweater|el jersey|a camisola|o suéter
-de sok|la chaussette|the sock|el calcetín|a meia|
-de laars|la botte|the boot|la bota|a bota|
-de handschoen|le gant|the glove|el guante|a luva|
-de sjaal|l'écharpe (f)|the scarf|la bufanda|o cachecol|
-de riem|la ceinture|the belt|el cinturón|o cinto|
-de zak|la poche|the pocket|el bolsillo|o bolso|
-de koffer|la valise|the suitcase|la maleta|a mala de viagem|
-het paspoort|le passeport|the passport|el pasaporte|o passaporte|
-het ticket|le billet|the ticket|el billete|o bilhete|a passagem
-de luchthaven|l'aéroport (m)|the airport|el aeropuerto|o aeroporto|
-de haven|le port|the port|el puerto|o porto|
-de boot|le bateau|the boat|el barco|o barco|
-de vrachtwagen|le camion|the lorry|el camión|o camião|o caminhão
-de motor|la moto|the motorcycle|la moto|a mota|a moto
-de metro|le métro|the underground|el metro|o metro|o metrô
-de taxi|le taxi|the taxi|el taxi|o táxi|
-de weg|la route|the road|la carretera|a estrada|
-de brug|le pont|the bridge|el puente|a ponte|
-het plein|la place|the square|la plaza|a praça|
-het park|le parc|the park|el parque|o parque|
-de kerk|l'église (f)|the church|la iglesia|a igreja|
-het museum|le musée|the museum|el museo|o museu|
-de bioscoop|le cinéma|the cinema|el cine|o cinema|
-de bibliotheek|la bibliothèque|the library|la biblioteca|a biblioteca|
-de universiteit|l'université (f)|the university|la universidad|a universidade|
-het kantoor|le bureau|the office|la oficina|o escritório|
-de fabriek|l'usine (f)|the factory|la fábrica|a fábrica|
-het postkantoor|la poste|the post office|la oficina de correos|os correios (m)|o correio
-de bakkerij|la boulangerie|the bakery|la panadería|a padaria|
-het zwembad|la piscine|the swimming pool|la piscina|a piscina|
-het dorp|le village|the village|el pueblo|a aldeia|a vila
-het land|le pays|the country|el país|o país|
-de wereld|le monde|the world|el mundo|o mundo|
-de kaart|la carte|the map|el mapa|o mapa|
-het kasteel|le château|the castle|el castillo|o castelo|
-de toren|la tour|the tower|la torre|a torre|
-de boerderij|la ferme|the farm|la granja|a quinta|a fazenda
-het bos|la forêt|the forest|el bosque|a floresta|
-het meer|le lac|the lake|el lago|o lago|
-het eiland|l'île (f)|the island|la isla|a ilha|
-de woestijn|le désert|the desert|el desierto|o deserto|
-de heuvel|la colline|the hill|la colina|a colina|
-het veld|le champ|the field|el campo|o campo|
-de hemel|le ciel|the sky|el cielo|o céu|
-de ster|l'étoile (f)|the star|la estrella|a estrela|
-de wolk|le nuage|the cloud|la nube|a nuvem|
-de wind|le vent|the wind|el viento|o vento|
-de storm|la tempête|the storm|la tormenta|a tempestade|
-de mist|le brouillard|the fog|la niebla|o nevoeiro|a neblina
-het ijs|la glace pilée|the ice|el hielo|o gelo|
-het vuur|le feu|the fire|el fuego|o fogo|
-de lucht|l'air (m)|the air|el aire|o ar|
-de aarde|la terre|the earth|la tierra|a terra|
-de steen|la pierre|the stone|la piedra|a pedra|
-het zand|le sable|the sand|la arena|a areia|
-het gras|l'herbe (f)|the grass|la hierba|a relva|a grama
-het blad|la feuille|the leaf|la hoja|a folha|
-het weer|le temps qu'il fait|the weather|el tiempo atmosférico|o tempo|
-de lente|le printemps|the spring|la primavera|a primavera|
-de zomer|l'été (m)|the summer|el verano|o verão|
-de herfst|l'automne (m)|the autumn|el otoño|o outono|
-de winter|l'hiver (m)|the winter|el invierno|o inverno|
-de ochtend|le matin|the morning|la mañana|a manhã|
-de middag|l'après-midi (m)|the afternoon|la tarde|a tarde|
-de avond|le soir|the evening|el atardecer|o anoitecer|
-het uur|l'heure (f)|the hour|la hora|a hora|
-de minuut|la minute|the minute|el minuto|o minuto|
-de maand|le mois|the month|el mes|o mês|
-maandag|lundi|Monday|lunes|segunda-feira|
-dinsdag|mardi|Tuesday|martes|terça-feira|
-woensdag|mercredi|Wednesday|miércoles|quarta-feira|
-donderdag|jeudi|Thursday|jueves|quinta-feira|
-vrijdag|vendredi|Friday|viernes|sexta-feira|
-zaterdag|samedi|Saturday|sábado|sábado|
-zondag|dimanche|Sunday|domingo|domingo|
-januari|janvier|January|enero|janeiro|
-februari|février|February|febrero|fevereiro|
-maart|mars|March|marzo|março|
-april|avril|April|abril|abril|
-mei|mai|May|mayo|maio|
-juni|juin|June|junio|junho|
-juli|juillet|July|julio|julho|
-augustus|août|August|agosto|agosto|
-september|septembre|September|septiembre|setembro|
-oktober|octobre|October|octubre|outubro|
-november|novembre|November|noviembre|novembro|
-december|décembre|December|diciembre|dezembro|
-nul|zéro|zero|cero|zero|
-een|un|one|uno|um|
-twee|deux|two|dos|dois|
-drie|trois|three|tres|três|
-vier|quatre|four|cuatro|quatro|
-vijf|cinq|five|cinco|cinco|
-zes|six|six|seis|seis|
-zeven|sept|seven|siete|sete|
-acht|huit|eight|ocho|oito|
-negen|neuf|nine|nueve|nove|
-tien|dix|ten|diez|dez|
-elf|onze|eleven|once|onze|
-twaalf|douze|twelve|doce|doze|
-twintig|vingt|twenty|veinte|vinte|
-dertig|trente|thirty|treinta|trinta|
-veertig|quarante|forty|cuarenta|quarenta|
-vijftig|cinquante|fifty|cincuenta|cinquenta|
-honderd|cent|one hundred|cien|cem|
-duizend|mille|one thousand|mil|mil|
-rood|rouge|red|rojo|vermelho|
-blauw|bleu|blue|azul|azul|
-groen|vert|green|verde|verde|
-geel|jaune|yellow|amarillo|amarelo|
-zwart|noir|black|negro|preto|
-wit|blanc|white|blanco|branco|
-grijs|gris|grey|gris|cinzento|cinza
-bruin|marron|brown|marrón|castanho|marrom
+const RAW=`het huis|la maison|the house|la casa|a casa|la casa
+de hond|le chien|the dog|el perro|o cão|il cane
+het brood|le pain|the bread|el pan|o pão|il pane
+de tafel|la table|the table|la mesa|a mesa|il tavolo
+het boek|le livre|the book|el libro|o livro|il libro
+hallo|bonjour|hello|hola|olá|ciao
+dank je|merci|thank you|gracias|obrigado|grazie
+de kat|le chat|the cat|el gato|o gato|il gatto
+het water|l'eau (f)|the water|el agua (f)|a água|l'acqua (f)
+de stoel|la chaise|the chair|la silla|a cadeira|la sedia
+de auto|la voiture|the car|el coche|o carro|la macchina
+eten|manger|to eat|comer|comer|mangiare
+de deur|la porte|the door|la puerta|a porta|la porta
+de zon|le soleil|the sun|el sol|o sol|il sole
+de melk|le lait|the milk|la leche|o leite|il latte
+het raam|la fenêtre|the window|la ventana|a janela|la finestra
+de appel|la pomme|the apple|la manzana|a maçã|la mela
+drinken|boire|to drink|beber|beber|bere
+de trein|le train|the train|el tren|o comboio|il treno
+de school|l'école (f)|the school|la escuela|a escola|la scuola
+het bed|le lit|the bed|la cama|a cama|il letto
+de bus|le bus|the bus|el autobús|o autocarro|l'autobus (m)
+ja|oui|yes|sí|sim|sì
+nee|non|no|no|não|no
+de maan|la lune|the moon|la luna|a lua|la luna
+de boom|l'arbre (m)|the tree|el árbol|a árvore|l'albero (m)
+de bloem|la fleur|the flower|la flor|a flor|il fiore
+de straat|la rue|the street|la calle|a rua|la strada
+de stad|la ville|the city|la ciudad|a cidade|la città
+slapen|dormir|to sleep|dormir|dormir|dormire
+de kaas|le fromage|the cheese|el queso|o queijo|il formaggio
+het ei|l'œuf (m)|the egg|el huevo|o ovo|l'uovo (m)
+de vis|le poisson|the fish|el pescado|o peixe|il pesce
+het vlees|la viande|the meat|la carne|a carne|la carne
+de koffie|le café|the coffee|el café|o café|il caffè
+tot ziens|au revoir|goodbye|adiós|adeus|arrivederci
+de telefoon|le téléphone|the phone|el teléfono|o telemóvel|il telefono
+de sleutel|la clé|the key|la llave|a chave|la chiave
+het geld|l'argent (m)|the money|el dinero|o dinheiro|il denaro
+de winkel|le magasin|the shop|la tienda|a loja|il negozio
+het station|la gare|the station|la estación|a estação|la stazione
+spreken|parler|to speak|hablar|falar|parlare
+de man|l'homme (m)|the man|el hombre|o homem|l'uomo (m)
+de vrouw|la femme|the woman|la mujer|a mulher|la donna
+het kind|l'enfant (m)|the child|el niño|a criança|il bambino
+de vriend|l'ami (m)|the friend|el amigo|o amigo|l'amico (m)
+de moeder|la mère|the mother|la madre|a mãe|la madre
+de vader|le père|the father|el padre|o pai|il padre
+lezen|lire|to read|leer|ler|leggere
+de hand|la main|the hand|la mano|a mão|la mano
+het hoofd|la tête|the head|la cabeza|a cabeça|la testa
+het oog|l'œil (m)|the eye|el ojo|o olho|l'occhio (m)
+de mond|la bouche|the mouth|la boca|a boca|la bocca
+de voet|le pied|the foot|el pie|o pé|il piede
+schrijven|écrire|to write|escribir|escrever|scrivere
+het hemd|la chemise|the shirt|la camisa|a camisa|la camicia
+de schoen|la chaussure|the shoe|el zapato|o sapato|la scarpa
+de jas|le manteau|the coat|el abrigo|o casaco|il cappotto
+de hoed|le chapeau|the hat|el sombrero|o chapéu|il cappello
+de tas|le sac|the bag|el bolso|a mala|la borsa
+groot|grand|big|grande|grande|grande
+klein|petit|small|pequeño|pequeno|piccolo
+de zee|la mer|the sea|el mar (m)|o mar|il mare
+de berg|la montagne|the mountain|la montaña|a montanha|la montagna
+de rivier|la rivière|the river|el río|o rio|il fiume
+het strand|la plage|the beach|la playa|a praia|la spiaggia
+de regen|la pluie|the rain|la lluvia|a chuva|la pioggia
+de sneeuw|la neige|the snow|la nieve|a neve|la neve
+goed|bon|good|bueno|bom|buono
+de keuken|la cuisine|the kitchen|la cocina|a cozinha|la cucina
+de badkamer|la salle de bain|the bathroom|el baño|a casa de banho|il bagno
+de tuin|le jardin|the garden|el jardín|o jardim|il giardino
+de lamp|la lampe|the lamp|la lámpara|o candeeiro|la lampada
+het glas|le verre|the glass|el vaso|o copo|il bicchiere
+het bord|l'assiette (f)|the plate|el plato|o prato|il piatto
+de vork|la fourchette|the fork|el tenedor|o garfo|la forchetta
+het mes|le couteau|the knife|el cuchillo|a faca|il coltello
+lopen|marcher|to walk|caminar|andar|camminare
+kopen|acheter|to buy|comprar|comprar|comprare
+het ziekenhuis|l'hôpital (m)|the hospital|el hospital|o hospital|l'ospedale (m)
+de dokter|le médecin|the doctor|el médico|o médico|il medico
+de apotheek|la pharmacie|the pharmacy|la farmacia|a farmácia|la farmacia
+de bank|la banque|the bank|el banco|o banco|la banca
+het hotel|l'hôtel (m)|the hotel|el hotel|o hotel|l'albergo (m)
+het vliegtuig|l'avion (m)|the plane|el avión|o avião|l'aereo (m)
+de fiets|le vélo|the bicycle|la bicicleta|a bicicleta|la bicicletta
+vandaag|aujourd'hui|today|hoy|hoje|oggi
+morgen|demain|tomorrow|mañana|amanhã|domani
+de dag|le jour|the day|el día|o dia|il giorno
+de nacht|la nuit|the night|la noche|a noite|la notte
+de week|la semaine|the week|la semana|a semana|la settimana
+het jaar|l'année (f)|the year|el año|o ano|l'anno (m)
+de klok|l'horloge (f)|the clock|el reloj|o relógio|l'orologio (m)
+werken|travailler|to work|trabajar|trabalhar|lavorare
+het werk|le travail|the work|el trabajo|o trabalho|il lavoro
+de brief|la lettre|the letter|la carta|a carta|la lettera
+de krant|le journal|the newspaper|el periódico|o jornal|il giornale
+de markt|le marché|the market|el mercado|o mercado|il mercato
+de wijn|le vin|the wine|el vino|o vinho|il vino
+de tuinman|le jardinier|the gardener|el jardinero|o jardineiro|il giardiniere
+de arm|le bras|the arm|el brazo|o braço|il braccio
+het been|la jambe|the leg|la pierna|a perna|la gamba
+de neus|le nez|the nose|la nariz|o nariz|il naso
+het oor|l'oreille (f)|the ear|la oreja|a orelha|l'orecchio (m)
+de tand|la dent|the tooth|el diente|o dente|il dente
+de tong|la langue|the tongue|la lengua|a língua|la lingua
+de vinger|le doigt|the finger|el dedo|o dedo|il dito
+de rug|le dos|the back|la espalda|as costas (f)|la schiena
+de buik|le ventre|the belly|la barriga|a barriga|la pancia
+het hart|le cœur|the heart|el corazón|o coração|il cuore
+de knie|le genou|the knee|la rodilla|o joelho|il ginocchio
+de schouder|l'épaule (f)|the shoulder|el hombro|o ombro|la spalla
+de nek|le cou|the neck|el cuello|o pescoço|il collo
+de huid|la peau|the skin|la piel|a pele|la pelle
+het bloed|le sang|the blood|la sangre|o sangue|il sangue
+de broer|le frère|the brother|el hermano|o irmão|il fratello
+de zus|la sœur|the sister|la hermana|a irmã|la sorella
+de zoon|le fils|the son|el hijo|o filho|il figlio
+de dochter|la fille|the daughter|la hija|a filha|la figlia
+de opa|le grand-père|the grandfather|el abuelo|o avô|il nonno
+de oma|la grand-mère|the grandmother|la abuela|a avó|la nonna
+de oom|l'oncle (m)|the uncle|el tío|o tio|lo zio
+de tante|la tante|the aunt|la tía|a tia|la zia
+de neef|le cousin|the cousin|el primo|o primo|il cugino
+de baby|le bébé|the baby|el bebé|o bebé|il neonato
+de familie|la famille|the family|la familia|a família|la famiglia
+de buurman|le voisin|the neighbour|el vecino|o vizinho|il vicino
+de leraar|le professeur|the teacher|el profesor|o professor|l'insegnante (m)
+de leerling|l'élève (m)|the pupil|el alumno|o aluno|l'alunno (m)
+de bakker|le boulanger|the baker|el panadero|o padeiro|il panettiere
+de slager|le boucher|the butcher|el carnicero|o talhante|il macellaio
+de kok|le cuisinier|the cook|el cocinero|o cozinheiro|il cuoco
+de ober|le serveur|the waiter|el camarero|o empregado|il cameriere
+de politieagent|le policier|the police officer|el policía|o polícia|il poliziotto
+de brandweerman|le pompier|the firefighter|el bombero|o bombeiro|il pompiere
+de boer|le fermier|the farmer|el granjero|o agricultor|il contadino
+de kapper|le coiffeur|the hairdresser|el peluquero|o cabeleireiro|il parrucchiere
+de koning|le roi|the king|el rey|o rei|il re
+de koningin|la reine|the queen|la reina|a rainha|la regina
+de gast|l'invité (m)|the guest|el invitado|o convidado|l'ospite (m)
+het paard|le cheval|the horse|el caballo|o cavalo|il cavallo
+de koe|la vache|the cow|la vaca|a vaca|la mucca
+het varken|le cochon|the pig|el cerdo|o porco|il maiale
+het schaap|le mouton|the sheep|la oveja|a ovelha|la pecora
+de geit|la chèvre|the goat|la cabra|a cabra|la capra
+de kip|la poule|the chicken|la gallina|a galinha|la gallina
+de eend|le canard|the duck|el pato|o pato|l'anatra (f)
+de vogel|l'oiseau (m)|the bird|el pájaro|o pássaro|l'uccello (m)
+de muis|la souris|the mouse|el ratón|o rato|il topo
+het konijn|le lapin|the rabbit|el conejo|o coelho|il coniglio
+de leeuw|le lion|the lion|el león|o leão|il leone
+de tijger|le tigre|the tiger|el tigre|o tigre|la tigre
+de olifant|l'éléphant (m)|the elephant|el elefante|o elefante|l'elefante (m)
+de aap|le singe|the monkey|el mono|o macaco|la scimmia
+de beer|l'ours (m)|the bear|el oso|o urso|l'orso (m)
+de wolf|le loup|the wolf|el lobo|o lobo|il lupo
+de vos|le renard|the fox|el zorro|a raposa|la volpe
+de slang|le serpent|the snake|la serpiente|a cobra|il serpente
+de kikker|la grenouille|the frog|la rana|a rã|la rana
+de bij|l'abeille (f)|the bee|la abeja|a abelha|l'ape (f)
+de vlinder|le papillon|the butterfly|la mariposa|a borboleta|la farfalla
+de spin|l'araignée (f)|the spider|la araña|a aranha|il ragno
+de ezel|l'âne (m)|the donkey|el burro|o burro|l'asino (m)
+de banaan|la banane|the banana|el plátano|a banana|la banana
+de sinaasappel|l'orange (f)|the orange|la naranja|a laranja|l'arancia (f)
+de peer|la poire|the pear|la pera|a pera|la pera
+de aardbei|la fraise|the strawberry|la fresa|o morango|la fragola
+de citroen|le citron|the lemon|el limón|o limão|il limone
+de kers|la cerise|the cherry|la cereza|a cereja|la ciliegia
+de perzik|la pêche|the peach|el melocotón|o pêssego|la pesca
+de meloen|le melon|the melon|el melón|o melão|il melone
+de ananas|l'ananas (m)|the pineapple|la piña|o ananás|l'ananas (m)
+de tomaat|la tomate|the tomato|el tomate|o tomate|il pomodoro
+de aardappel|la pomme de terre|the potato|la patata|a batata|la patata
+de wortel|la carotte|the carrot|la zanahoria|a cenoura|la carota
+de ui|l'oignon (m)|the onion|la cebolla|a cebola|la cipolla
+de knoflook|l'ail (m)|the garlic|el ajo|o alho|l'aglio (m)
+de sla|la salade|the lettuce|la lechuga|a alface|la lattuga
+de komkommer|le concombre|the cucumber|el pepino|o pepino|il cetriolo
+de paddenstoel|le champignon|the mushroom|la seta|o cogumelo|il fungo
+de rijst|le riz|the rice|el arroz|o arroz|il riso
+de soep|la soupe|the soup|la sopa|a sopa|la zuppa
+de boter|le beurre|the butter|la mantequilla|a manteiga|il burro
+de suiker|le sucre|the sugar|el azúcar|o açúcar|lo zucchero
+het zout|le sel|the salt|la sal|o sal|il sale
+de peper|le poivre|the pepper|la pimienta|a pimenta|il pepe
+de olie|l'huile (f)|the oil|el aceite|o azeite|l'olio (m)
+de honing|le miel|the honey|la miel|o mel|il miele
+de taart|le gâteau|the cake|la tarta|o bolo|la torta
+het ijsje|la glace|the ice cream|el helado|o gelado|il gelato
+de chocolade|le chocolat|the chocolate|el chocolate|o chocolate|il cioccolato
+het koekje|le biscuit|the biscuit|la galleta|a bolacha|il biscotto
+de thee|le thé|the tea|el té|o chá|il tè
+het bier|la bière|the beer|la cerveza|a cerveja|la birra
+het sap|le jus|the juice|el zumo|o sumo|il succo
+het ontbijt|le petit-déjeuner|the breakfast|el desayuno|o pequeno-almoço|la colazione
+de lunch|le déjeuner|the lunch|el almuerzo|o almoço|il pranzo
+het avondeten|le dîner|the dinner|la cena|o jantar|la cena
+de maaltijd|le repas|the meal|la comida|a refeição|il pasto
+het restaurant|le restaurant|the restaurant|el restaurante|o restaurante|il ristorante
+de rekening|l'addition (f)|the bill|la cuenta|a conta|il conto
+de lepel|la cuillère|the spoon|la cuchara|a colher|il cucchiaio
+de kop|la tasse|the cup|la taza|a chávena|la tazza
+de fles|la bouteille|the bottle|la botella|a garrafa|la bottiglia
+de pan|la casserole|the pan|la olla|a panela|la pentola
+de oven|le four|the oven|el horno|o forno|il forno
+de koelkast|le frigo|the fridge|la nevera|o frigorífico|il frigorifero
+de kamer|la chambre|the room|la habitación|o quarto|la camera
+de muur|le mur|the wall|la pared|a parede|il muro
+het dak|le toit|the roof|el tejado|o telhado|il tetto
+de vloer|le sol|the floor|el suelo|o chão|il pavimento
+de trap|l'escalier (m)|the stairs|la escalera|a escada|la scala
+de kast|l'armoire (f)|the cupboard|el armario|o armário|l'armadio (m)
+de zetel|le canapé|the sofa|el sofá|o sofá|il divano
+de spiegel|le miroir|the mirror|el espejo|o espelho|lo specchio
+het gordijn|le rideau|the curtain|la cortina|a cortina|la tenda
+het tapijt|le tapis|the carpet|la alfombra|o tapete|il tappeto
+het kussen|le coussin|the cushion|el cojín|a almofada|il cuscino
+het deken|la couverture|the blanket|la manta|o cobertor|la coperta
+de handdoek|la serviette|the towel|la toalla|a toalha|l'asciugamano (m)
+de zeep|le savon|the soap|el jabón|o sabão|il sapone
+de douche|la douche|the shower|la ducha|o duche|la doccia
+de tandenborstel|la brosse à dents|the toothbrush|el cepillo de dientes|a escova de dentes|lo spazzolino
+de kam|le peigne|the comb|el peine|o pente|il pettine
+de televisie|la télévision|the television|la televisión|a televisão|la televisione
+de computer|l'ordinateur (m)|the computer|el ordenador|o computador|il computer
+het scherm|l'écran (m)|the screen|la pantalla|o ecrã|lo schermo
+het toetsenbord|le clavier|the keyboard|el teclado|o teclado|la tastiera
+de foto|la photo|the photo|la foto|a foto|la foto
+de camera|l'appareil photo (m)|the camera|la cámara|a câmara|la fotocamera
+de pen|le stylo|the pen|el bolígrafo|a caneta|la penna
+het potlood|le crayon|the pencil|el lápiz|o lápis|la matita
+het papier|le papier|the paper|el papel|o papel|la carta
+het schrift|le cahier|the notebook|el cuaderno|o caderno|il quaderno
+de schaar|les ciseaux (m)|the scissors|las tijeras|a tesoura|le forbici (f)
+de doos|la boîte|the box|la caja|a caixa|la scatola
+het cadeau|le cadeau|the gift|el regalo|o presente|il regalo
+de paraplu|le parapluie|the umbrella|el paraguas|o guarda-chuva|l'ombrello (m)
+de bril|les lunettes (f)|the glasses|las gafas|os óculos|gli occhiali (m)
+het horloge|la montre|the watch|el reloj de pulsera|o relógio de pulso|l'orologio da polso (m)
+de ring|la bague|the ring|el anillo|o anel|l'anello (m)
+de broek|le pantalon|the trousers|el pantalón|as calças (f)|i pantaloni
+de rok|la jupe|the skirt|la falda|a saia|la gonna
+de jurk|la robe|the dress|el vestido|o vestido|il vestito
+de trui|le pull|the sweater|el jersey|a camisola|il maglione
+de sok|la chaussette|the sock|el calcetín|a meia|il calzino
+de laars|la botte|the boot|la bota|a bota|lo stivale
+de handschoen|le gant|the glove|el guante|a luva|il guanto
+de sjaal|l'écharpe (f)|the scarf|la bufanda|o cachecol|la sciarpa
+de riem|la ceinture|the belt|el cinturón|o cinto|la cintura
+de zak|la poche|the pocket|el bolsillo|o bolso|la tasca
+de koffer|la valise|the suitcase|la maleta|a mala de viagem|la valigia
+het paspoort|le passeport|the passport|el pasaporte|o passaporte|il passaporto
+het ticket|le billet|the ticket|el billete|o bilhete|il biglietto
+de luchthaven|l'aéroport (m)|the airport|el aeropuerto|o aeroporto|l'aeroporto (m)
+de haven|le port|the port|el puerto|o porto|il porto
+de boot|le bateau|the boat|el barco|o barco|la barca
+de vrachtwagen|le camion|the lorry|el camión|o camião|il camion
+de motor|la moto|the motorcycle|la moto|a mota|la moto
+de metro|le métro|the underground|el metro|o metro|la metropolitana
+de taxi|le taxi|the taxi|el taxi|o táxi|il taxi
+de weg|la route|the road|la carretera|a estrada|la via
+de brug|le pont|the bridge|el puente|a ponte|il ponte
+het plein|la place|the square|la plaza|a praça|la piazza
+het park|le parc|the park|el parque|o parque|il parco
+de kerk|l'église (f)|the church|la iglesia|a igreja|la chiesa
+het museum|le musée|the museum|el museo|o museu|il museo
+de bioscoop|le cinéma|the cinema|el cine|o cinema|il cinema
+de bibliotheek|la bibliothèque|the library|la biblioteca|a biblioteca|la biblioteca
+de universiteit|l'université (f)|the university|la universidad|a universidade|l'università (f)
+het kantoor|le bureau|the office|la oficina|o escritório|l'ufficio (m)
+de fabriek|l'usine (f)|the factory|la fábrica|a fábrica|la fabbrica
+het postkantoor|la poste|the post office|la oficina de correos|os correios (m)|l'ufficio postale (m)
+de bakkerij|la boulangerie|the bakery|la panadería|a padaria|la panetteria
+het zwembad|la piscine|the swimming pool|la piscina|a piscina|la piscina
+het dorp|le village|the village|el pueblo|a aldeia|il paese
+het land|le pays|the country|el país|o país|la nazione
+de wereld|le monde|the world|el mundo|o mundo|il mondo
+de kaart|la carte|the map|el mapa|o mapa|la mappa
+het kasteel|le château|the castle|el castillo|o castelo|il castello
+de toren|la tour|the tower|la torre|a torre|la torre
+de boerderij|la ferme|the farm|la granja|a quinta|la fattoria
+het bos|la forêt|the forest|el bosque|a floresta|il bosco
+het meer|le lac|the lake|el lago|o lago|il lago
+het eiland|l'île (f)|the island|la isla|a ilha|l'isola (f)
+de woestijn|le désert|the desert|el desierto|o deserto|il deserto
+de heuvel|la colline|the hill|la colina|a colina|la collina
+het veld|le champ|the field|el campo|o campo|il campo
+de hemel|le ciel|the sky|el cielo|o céu|il cielo
+de ster|l'étoile (f)|the star|la estrella|a estrela|la stella
+de wolk|le nuage|the cloud|la nube|a nuvem|la nuvola
+de wind|le vent|the wind|el viento|o vento|il vento
+de storm|la tempête|the storm|la tormenta|a tempestade|la tempesta
+de mist|le brouillard|the fog|la niebla|o nevoeiro|la nebbia
+het ijs|la glace pilée|the ice|el hielo|o gelo|il ghiaccio
+het vuur|le feu|the fire|el fuego|o fogo|il fuoco
+de lucht|l'air (m)|the air|el aire|o ar|l'aria (f)
+de aarde|la terre|the earth|la tierra|a terra|la terra
+de steen|la pierre|the stone|la piedra|a pedra|la pietra
+het zand|le sable|the sand|la arena|a areia|la sabbia
+het gras|l'herbe (f)|the grass|la hierba|a relva|l'erba (f)
+het blad|la feuille|the leaf|la hoja|a folha|la foglia
+het weer|le temps qu'il fait|the weather|el tiempo atmosférico|o tempo|il tempo
+de lente|le printemps|the spring|la primavera|a primavera|la primavera
+de zomer|l'été (m)|the summer|el verano|o verão|l'estate (f)
+de herfst|l'automne (m)|the autumn|el otoño|o outono|l'autunno (m)
+de winter|l'hiver (m)|the winter|el invierno|o inverno|l'inverno (m)
+de ochtend|le matin|the morning|la mañana|a manhã|la mattina
+de middag|l'après-midi (m)|the afternoon|la tarde|a tarde|il pomeriggio
+de avond|le soir|the evening|el atardecer|o anoitecer|la sera
+het uur|l'heure (f)|the hour|la hora|a hora|l'ora (f)
+de minuut|la minute|the minute|el minuto|o minuto|il minuto
+de maand|le mois|the month|el mes|o mês|il mese
+maandag|lundi|Monday|lunes|segunda-feira|lunedì
+dinsdag|mardi|Tuesday|martes|terça-feira|martedì
+woensdag|mercredi|Wednesday|miércoles|quarta-feira|mercoledì
+donderdag|jeudi|Thursday|jueves|quinta-feira|giovedì
+vrijdag|vendredi|Friday|viernes|sexta-feira|venerdì
+zaterdag|samedi|Saturday|sábado|sábado|sabato
+zondag|dimanche|Sunday|domingo|domingo|domenica
+januari|janvier|January|enero|janeiro|gennaio
+februari|février|February|febrero|fevereiro|febbraio
+maart|mars|March|marzo|março|marzo
+april|avril|April|abril|abril|aprile
+mei|mai|May|mayo|maio|maggio
+juni|juin|June|junio|junho|giugno
+juli|juillet|July|julio|julho|luglio
+augustus|août|August|agosto|agosto|agosto
+september|septembre|September|septiembre|setembro|settembre
+oktober|octobre|October|octubre|outubro|ottobre
+november|novembre|November|noviembre|novembro|novembre
+december|décembre|December|diciembre|dezembro|dicembre
+nul|zéro|zero|cero|zero|zero
+een|un|one|uno|um|uno
+twee|deux|two|dos|dois|due
+drie|trois|three|tres|três|tre
+vier|quatre|four|cuatro|quatro|quattro
+vijf|cinq|five|cinco|cinco|cinque
+zes|six|six|seis|seis|sei
+zeven|sept|seven|siete|sete|sette
+acht|huit|eight|ocho|oito|otto
+negen|neuf|nine|nueve|nove|nove
+tien|dix|ten|diez|dez|dieci
+elf|onze|eleven|once|onze|undici
+twaalf|douze|twelve|doce|doze|dodici
+twintig|vingt|twenty|veinte|vinte|venti
+dertig|trente|thirty|treinta|trinta|trenta
+veertig|quarante|forty|cuarenta|quarenta|quaranta
+vijftig|cinquante|fifty|cincuenta|cinquenta|cinquanta
+honderd|cent|one hundred|cien|cem|cento
+duizend|mille|one thousand|mil|mil|mille
+rood|rouge|red|rojo|vermelho|rosso
+blauw|bleu|blue|azul|azul|blu
+groen|vert|green|verde|verde|verde
+geel|jaune|yellow|amarillo|amarelo|giallo
+zwart|noir|black|negro|preto|nero
+wit|blanc|white|blanco|branco|bianco
+grijs|gris|grey|gris|cinzento|grigio
+bruin|marron|brown|marrón|castanho|marrone
 roze|rose|pink|rosa|cor-de-rosa|rosa
-paars|violet|purple|morado|roxo|
-oranje|orange|orange coloured|anaranjado|cor de laranja|alaranjado
-nieuw|nouveau|new|nuevo|novo|
-oud|vieux|old|viejo|velho|
-jong|jeune|young|joven|jovem|
-lang|long|long|largo|comprido|
-kort|court|short|corto|curto|
-hoog|haut|high|alto|alto|
-laag|bas|low|bajo|baixo|
-warm|chaud|warm|caliente|quente|
-koud|froid|cold|frío|frio|
-snel|rapide|fast|rápido|rápido|
-traag|lent|slow|lento|lento|
-mooi|beau|beautiful|bonito|bonito|
-lelijk|laid|ugly|feo|feio|
-slecht|mauvais|bad|malo|mau|ruim
-duur|cher|expensive|caro|caro|
-goedkoop|bon marché|cheap|barato|barato|
-vol|plein|full|lleno|cheio|
-leeg|vide|empty|vacío|vazio|
-zwaar|lourd|heavy|pesado|pesado|
-licht van gewicht|léger|lightweight|ligero|leve|
-sterk|fort|strong|fuerte|forte|
-zwak|faible|weak|débil|fraco|
-schoon|propre|clean|limpio|limpo|
-vuil|sale|dirty|sucio|sujo|
-droog|sec|dry|seco|seco|
-nat|mouillé|wet|mojado|molhado|
-blij|content|glad|contento|contente|
-verdrietig|triste|sad|triste|triste|
-boos|fâché|angry|enfadado|zangado|bravo
-moe|fatigué|tired|cansado|cansado|
-ziek|malade|sick|enfermo|doente|
-gezond|sain|healthy|sano|saudável|
-makkelijk|facile|easy|fácil|fácil|
-moeilijk|difficile|difficult|difícil|difícil|
-rijk|riche|rich|rico|rico|
-arm van geld|pauvre|poor|pobre|pobre|
-vroeg|tôt|early|temprano|cedo|
-laat|tard|late|tarde|tarde|
-altijd|toujours|always|siempre|sempre|
-nooit|jamais|never|nunca|nunca|
-vaak|souvent|often|a menudo|muitas vezes|
-soms|parfois|sometimes|a veces|às vezes|
-nu|maintenant|now|ahora|agora|
-gisteren|hier|yesterday|ayer|ontem|
-hier|ici|here|aquí|aqui|
-daar|là-bas|over there|allí|ali|
-links|à gauche|on the left|a la izquierda|à esquerda|
-rechts|à droite|on the right|a la derecha|à direita|
-rechtdoor|tout droit|straight ahead|todo recto|em frente|
-veel|beaucoup|a lot|mucho|muito|
-weinig|peu|little|poco|pouco|
-wie|qui|who|quién|quem|
-wat|quoi|what|qué|o quê|
-waar|où|where|dónde|onde|
-wanneer|quand|when|cuándo|quando|
-waarom|pourquoi|why|por qué|porquê|por quê
-hoe|comment|how|cómo|como|
-hoeveel|combien|how much|cuánto|quanto|
-goedemorgen|bonjour à vous|good morning|buenos días|bom dia|
-goedenavond|bonsoir|good evening|buenas noches|boa noite|
-alsjeblieft|s'il vous plaît|please|por favor|por favor|
-sorry|pardon|sorry|perdón|desculpe|
-welkom|bienvenue|welcome|bienvenido|bem-vindo|
-proficiat|félicitations|congratulations|felicidades|parabéns|
-smakelijk|bon appétit|enjoy your meal|buen provecho|bom apetite|
-zijn|être|to be|ser|ser|
-hebben|avoir|to have|tener|ter|
-gaan|aller|to go|ir|ir|
-komen|venir|to come|venir|vir|
-doen|faire|to do|hacer|fazer|
-zien|voir|to see|ver|ver|
-horen|entendre|to hear|oír|ouvir|
-zeggen|dire|to say|decir|dizer|
-vragen|demander|to ask|preguntar|perguntar|
-antwoorden|répondre|to answer|responder|responder|
-weten|savoir|to know|saber|saber|
-begrijpen|comprendre|to understand|entender|entender|
-denken|penser|to think|pensar|pensar|
-willen|vouloir|to want|querer|querer|
-kunnen|pouvoir|to be able to|poder|poder|
-moeten|devoir|to have to|deber|dever|
-geven|donner|to give|dar|dar|
-nemen|prendre|to take|tomar|tomar|
-vinden|trouver|to find|encontrar|encontrar|
-zoeken|chercher|to look for|buscar|procurar|
-verkopen|vendre|to sell|vender|vender|
-betalen|payer|to pay|pagar|pagar|
-openen|ouvrir|to open|abrir|abrir|
-sluiten|fermer|to close|cerrar|fechar|
-beginnen|commencer|to begin|empezar|começar|
-stoppen|arrêter|to stop|parar|parar|
-wachten|attendre|to wait|esperar|esperar|
-helpen|aider|to help|ayudar|ajudar|
-spelen|jouer|to play|jugar|brincar|
-zingen|chanter|to sing|cantar|cantar|
-dansen|danser|to dance|bailar|dançar|
-zwemmen|nager|to swim|nadar|nadar|
-rennen|courir|to run|correr|correr|
-springen|sauter|to jump|saltar|saltar|pular
-zitten|être assis|to sit|estar sentado|estar sentado|
-staan|être debout|to stand|estar de pie|estar de pé|estar em pé
-wonen|habiter|to live|vivir|morar|
-reizen|voyager|to travel|viajar|viajar|
-rijden|conduire|to drive|conducir|conduzir|dirigir
-vliegen|voler|to fly|volar|voar|
-koken|cuisiner|to cook|cocinar|cozinhar|
-wassen|laver|to wash|lavar|lavar|
-poetsen|nettoyer|to clean|limpiar|limpar|
-leren|apprendre|to learn|aprender|aprender|
-tekenen|dessiner|to draw|dibujar|desenhar|
-kijken|regarder|to watch|mirar|olhar|
-luisteren|écouter|to listen|escuchar|escutar|
-lachen|rire|to laugh|reír|rir|
-huilen|pleurer|to cry|llorar|chorar|
-houden van|aimer|to love|amar|amar|
-vergeten|oublier|to forget|olvidar|esquecer|
-onthouden|se souvenir|to remember|recordar|lembrar|
-bellen|téléphoner|to call|llamar|ligar|
-sturen|envoyer|to send|enviar|enviar|
-krijgen|recevoir|to receive|recibir|receber|
-brengen|apporter|to bring|traer|trazer|
-dragen|porter|to carry|llevar|levar|carregar
-vallen|tomber|to fall|caer|cair|
-winnen|gagner|to win|ganar|ganhar|
-verliezen|perdre|to lose|perder|perder|
-kiezen|choisir|to choose|elegir|escolher|
-tellen|compter|to count|contar|contar|
-de naam|le nom|the name|el nombre|o nome|
-het adres|l'adresse (f)|the address|la dirección|a morada|o endereço
-het nummer|le numéro|the number|el número|o número|
-de vraag|la question|the question|la pregunta|a pergunta|
-het antwoord|la réponse|the answer|la respuesta|a resposta|
-het woord|le mot|the word|la palabra|a palavra|
-de zin|la phrase|the sentence|la frase|a frase|
-de taal|la langue parlée|the language|el idioma|o idioma|
-de les|la leçon|the lesson|la lección|a lição|
-het examen|l'examen (m)|the exam|el examen|o exame|
-de muziek|la musique|the music|la música|a música|
-het lied|la chanson|the song|la canción|a canção|
-de film|le film|the film|la película|o filme|
-het spel|le jeu|the game|el juego|o jogo|
-de bal|le ballon|the ball|la pelota|a bola|
-de sport|le sport|the sport|el deporte|o desporto|o esporte
-het feest|la fête|the party|la fiesta|a festa|
-de vakantie|les vacances (f)|the holidays|las vacaciones|as férias|
-de verjaardag|l'anniversaire (m)|the birthday|el cumpleaños|o aniversário|
-de droom|le rêve|the dream|el sueño|o sonho|
-de liefde|l'amour (m)|the love|el amor|o amor|
-de vrede|la paix|the peace|la paz|a paz|
-het leven|la vie|the life|la vida|a vida|
-de gezondheid|la santé|the health|la salud|a saúde|
-de pijn|la douleur|the pain|el dolor|a dor|
-de koorts|la fièvre|the fever|la fiebre|a febre|
-het medicijn|le médicament|the medicine|el medicamento|o remédio|
-de tandarts|le dentiste|the dentist|el dentista|o dentista|
-de prijs|le prix|the price|el precio|o preço|
-de munt|la pièce de monnaie|the coin|la moneda|a moeda|`;
-const UI={"pad": ["Pad", "Parcours", "Path", "Camino", "Percurso", "Trilha"], "speak": ["Spreek", "Parler", "Speak", "Hablar", "Falar", "Falar"], "train": ["Oefen", "Exercices", "Practise", "Practicar", "Praticar", "Praticar"], "langs": ["Talen", "Langues", "Languages", "Idiomas", "Línguas", "Idiomas"], "hello": ["Hallo! Welke taal spreek je?", "Salut ! Quelle langue parles-tu ?", "Hi! Which language do you speak?", "¡Hola! ¿Qué idioma hablas?", "Olá! Que língua falas?", "Oi! Que língua você fala?"], "native": ["Mijn moedertaal", "Ma langue maternelle", "My native language", "Mi lengua materna", "A minha língua materna", "Minha língua materna"], "learn": ["Ik wil leren", "Je veux apprendre", "I want to learn", "Quiero aprender", "Quero aprender", "Quero aprender"], "start": ["Start", "Commencer", "Start", "Empezar", "Começar", "Começar"], "diff": ["Kies twee verschillende talen", "Choisis deux langues différentes", "Choose two different languages", "Elige dos idiomas distintos", "Escolhe duas línguas diferentes", "Escolha duas línguas diferentes"], "ready": ["Klaar voor nieuwe woorden?", "Prêt pour de nouveaux mots ?", "Ready for new words?", "¿Listo para palabras nuevas?", "Pronto para palavras novas?", "Pronto para palavras novas?"], "goal": ["Dagdoel", "Objectif du jour", "Daily goal", "Meta diaria", "Objetivo diário", "Meta diária"], "streak": ["dagen op rij", "jours de suite", "day streak", "días seguidos", "dias seguidos", "dias seguidos"], "points": ["punten", "points", "points", "puntos", "pontos", "pontos"], "words": ["Nieuwe woorden", "Nouveaux mots", "New words", "Palabras nuevas", "Palavras novas", "Palavras novas"], "sent": ["Zinnen spreken", "Dire des phrases", "Speak sentences", "Decir frases", "Dizer frases", "Falar frases"], "gram": ["Grammatica", "Grammaire", "Grammar", "Gramática", "Gramática", "Gramática"], "cont": ["Verder leren", "Continuer", "Keep learning", "Seguir", "Continuar", "Continuar"], "say": ["Zeg dit", "Dis ceci", "Say this", "Di esto", "Diz isto", "Diga isto"], "listen": ["Luister", "Écouter", "Listen", "Escuchar", "Ouvir", "Ouvir"], "slow": ["Traag", "Lentement", "Slow", "Lento", "Devagar", "Devagar"], "mic": ["Spreek uit", "Prononcer", "Pronounce", "Pronunciar", "Pronunciar", "Pronunciar"], "next": ["Volgende", "Suivant", "Next", "Siguiente", "Seguinte", "Próximo"], "hearing": ["Ik luister…", "J'écoute…", "Listening…", "Escuchando…", "A ouvir…", "Ouvindo…"], "great": ["Super uitgesproken!", "Très bien prononcé !", "Great pronunciation!", "¡Muy bien pronunciado!", "Ótima pronúncia!", "Ótima pronúncia!"], "heard": ["Ik hoorde", "J'ai entendu", "I heard", "He oído", "Ouvi", "Eu ouvi"], "retry": ["Niet verstaan, probeer opnieuw.", "Pas compris, réessaie.", "Not understood, try again.", "No te entendí, inténtalo otra vez.", "Não percebi, tenta outra vez.", "Não entendi, tente de novo."], "allow": ["Geef toegang tot de microfoon.", "Autorise le micro.", "Allow microphone access.", "Permite el micrófono.", "Permite o microfone.", "Permita o microfone."], "nosr": ["Spraakherkenning werkt niet in deze browser. Probeer Chrome.", "Reconnaissance vocale indisponible. Essaie Chrome.", "Speech recognition is unavailable. Try Chrome.", "Reconocimiento de voz no disponible. Prueba Chrome.", "Reconhecimento de voz indisponível. Experimenta o Chrome.", "Reconhecimento de voz indisponível. Tente o Chrome."], "gq": ["Mannelijk of vrouwelijk?", "Masculin ou féminin ?", "Masculine or feminine?", "¿Masculino o femenino?", "Masculino ou feminino?", "Masculino ou feminino?"], "dq": ["de of het?", "de ou het ?", "de or het?", "¿de o het?", "de ou het?", "de ou het?"], "aq": ["a of an?", "a ou an ?", "a or an?", "¿a o an?", "a ou an?", "a ou an?"], "tq": ["Wat is de juiste vertaling?", "Quelle est la bonne traduction ?", "What is the right translation?", "¿Cuál es la traducción correcta?", "Qual é a tradução certa?", "Qual é a tradução certa?"], "masc": ["mannelijk", "masculin", "masculine", "masculino", "masculino", "masculino"], "fem": ["vrouwelijk", "féminin", "feminine", "femenino", "feminino", "feminino"], "ok": ["Super, juist!", "Bravo, c'est juste !", "Great, correct!", "¡Genial, correcto!", "Boa, está certo!", "Muito bem, certo!"], "bad": ["Het juiste antwoord is groen.", "La bonne réponse est en vert.", "The right answer is green.", "La respuesta correcta está en verde.", "A resposta certa está a verde.", "A resposta certa está em verde."], "learned": ["geleerd", "appris", "learned", "aprendidas", "aprendidas", "aprendidas"], "wnav": ["Woorden", "Mots", "Words", "Palabras", "Palavras", "Palavras"]};
-const LANGS={nl:["Nederlands","nl-NL",0],fr:["Français","fr-FR",1],en:["English","en-GB",2],es:["Español","es-ES",3],pt:["Português (PT)","pt-PT",4],br:["Português (BR)","pt-BR",5]};
-const WORDS=RAW.split("\n").map(l=>{const a=l.split("|");a[5]=a[5]||a[4];return a});
-const T={nl:["Waar is {}?","Ik zie {}.","Hier is {}."],fr:["Où est {} ?","Je vois {}.","Voici {}."],en:["Where is {}?","I see {}.","Here is {}."],es:["¿Dónde está {}?","Veo {}.","Aquí está {}."],pt:["Onde está {}?","Eu vejo {}.","Aqui está {}."],br:["Onde está {}?","Eu vejo {}.","Aqui está {}."]};
-const PLUR=/^(les|las|os|as) /;
+paars|violet|purple|morado|roxo|viola
+oranje|orange|orange coloured|anaranjado|cor de laranja|arancione
+nieuw|nouveau|new|nuevo|novo|nuovo
+oud|vieux|old|viejo|velho|vecchio
+jong|jeune|young|joven|jovem|giovane
+lang|long|long|largo|comprido|lungo
+kort|court|short|corto|curto|corto
+hoog|haut|high|alto|alto|alto
+laag|bas|low|bajo|baixo|basso
+warm|chaud|warm|caliente|quente|caldo
+koud|froid|cold|frío|frio|freddo
+snel|rapide|fast|rápido|rápido|veloce
+traag|lent|slow|lento|lento|lento
+mooi|beau|beautiful|bonito|bonito|bello
+lelijk|laid|ugly|feo|feio|brutto
+slecht|mauvais|bad|malo|mau|cattivo
+duur|cher|expensive|caro|caro|costoso
+goedkoop|bon marché|cheap|barato|barato|economico
+vol|plein|full|lleno|cheio|pieno
+leeg|vide|empty|vacío|vazio|vuoto
+zwaar|lourd|heavy|pesado|pesado|pesante
+licht van gewicht|léger|lightweight|ligero|leve|leggero
+sterk|fort|strong|fuerte|forte|forte
+zwak|faible|weak|débil|fraco|debole
+schoon|propre|clean|limpio|limpo|pulito
+vuil|sale|dirty|sucio|sujo|sporco
+droog|sec|dry|seco|seco|asciutto
+nat|mouillé|wet|mojado|molhado|bagnato
+blij|content|glad|contento|contente|contento
+verdrietig|triste|sad|triste|triste|triste
+boos|fâché|angry|enfadado|zangado|arrabbiato
+moe|fatigué|tired|cansado|cansado|stanco
+ziek|malade|sick|enfermo|doente|malato
+gezond|sain|healthy|sano|saudável|sano
+makkelijk|facile|easy|fácil|fácil|facile
+moeilijk|difficile|difficult|difícil|difícil|difficile
+rijk|riche|rich|rico|rico|ricco
+arm van geld|pauvre|poor|pobre|pobre|povero
+vroeg|tôt|early|temprano|cedo|presto
+laat|tard|late|tarde|tarde|tardi
+altijd|toujours|always|siempre|sempre|sempre
+nooit|jamais|never|nunca|nunca|mai
+vaak|souvent|often|a menudo|muitas vezes|spesso
+soms|parfois|sometimes|a veces|às vezes|a volte
+nu|maintenant|now|ahora|agora|adesso
+gisteren|hier|yesterday|ayer|ontem|ieri
+hier|ici|here|aquí|aqui|qui
+daar|là-bas|over there|allí|ali|là
+links|à gauche|on the left|a la izquierda|à esquerda|a sinistra
+rechts|à droite|on the right|a la derecha|à direita|a destra
+rechtdoor|tout droit|straight ahead|todo recto|em frente|sempre dritto
+veel|beaucoup|a lot|mucho|muito|molto
+weinig|peu|little|poco|pouco|poco
+wie|qui|who|quién|quem|chi
+wat|quoi|what|qué|o quê|che cosa
+waar|où|where|dónde|onde|dove
+wanneer|quand|when|cuándo|quando|quando
+waarom|pourquoi|why|por qué|porquê|perché
+hoe|comment|how|cómo|como|come
+hoeveel|combien|how much|cuánto|quanto|quanto
+goedemorgen|bonjour à vous|good morning|buenos días|bom dia|buongiorno
+goedenavond|bonsoir|good evening|buenas noches|boa noite|buonasera
+alsjeblieft|s'il vous plaît|please|por favor|por favor|per favore
+sorry|pardon|sorry|perdón|desculpe|scusa
+welkom|bienvenue|welcome|bienvenido|bem-vindo|benvenuto
+proficiat|félicitations|congratulations|felicidades|parabéns|congratulazioni
+smakelijk|bon appétit|enjoy your meal|buen provecho|bom apetite|buon appetito
+zijn|être|to be|ser|ser|essere
+hebben|avoir|to have|tener|ter|avere
+gaan|aller|to go|ir|ir|andare
+komen|venir|to come|venir|vir|venire
+doen|faire|to do|hacer|fazer|fare
+zien|voir|to see|ver|ver|vedere
+horen|entendre|to hear|oír|ouvir|sentire
+zeggen|dire|to say|decir|dizer|dire
+vragen|demander|to ask|preguntar|perguntar|chiedere
+antwoorden|répondre|to answer|responder|responder|rispondere
+weten|savoir|to know|saber|saber|sapere
+begrijpen|comprendre|to understand|entender|entender|capire
+denken|penser|to think|pensar|pensar|pensare
+willen|vouloir|to want|querer|querer|volere
+kunnen|pouvoir|to be able to|poder|poder|potere
+moeten|devoir|to have to|deber|dever|dovere
+geven|donner|to give|dar|dar|dare
+nemen|prendre|to take|tomar|tomar|prendere
+vinden|trouver|to find|encontrar|encontrar|trovare
+zoeken|chercher|to look for|buscar|procurar|cercare
+verkopen|vendre|to sell|vender|vender|vendere
+betalen|payer|to pay|pagar|pagar|pagare
+openen|ouvrir|to open|abrir|abrir|aprire
+sluiten|fermer|to close|cerrar|fechar|chiudere
+beginnen|commencer|to begin|empezar|começar|cominciare
+stoppen|arrêter|to stop|parar|parar|fermare
+wachten|attendre|to wait|esperar|esperar|aspettare
+helpen|aider|to help|ayudar|ajudar|aiutare
+spelen|jouer|to play|jugar|brincar|giocare
+zingen|chanter|to sing|cantar|cantar|cantare
+dansen|danser|to dance|bailar|dançar|ballare
+zwemmen|nager|to swim|nadar|nadar|nuotare
+rennen|courir|to run|correr|correr|correre
+springen|sauter|to jump|saltar|saltar|saltare
+zitten|être assis|to sit|estar sentado|estar sentado|stare seduto
+staan|être debout|to stand|estar de pie|estar de pé|stare in piedi
+wonen|habiter|to live|vivir|morar|abitare
+reizen|voyager|to travel|viajar|viajar|viaggiare
+rijden|conduire|to drive|conducir|conduzir|guidare
+vliegen|voler|to fly|volar|voar|volare
+koken|cuisiner|to cook|cocinar|cozinhar|cucinare
+wassen|laver|to wash|lavar|lavar|lavare
+poetsen|nettoyer|to clean|limpiar|limpar|pulire
+leren|apprendre|to learn|aprender|aprender|imparare
+tekenen|dessiner|to draw|dibujar|desenhar|disegnare
+kijken|regarder|to watch|mirar|olhar|guardare
+luisteren|écouter|to listen|escuchar|escutar|ascoltare
+lachen|rire|to laugh|reír|rir|ridere
+huilen|pleurer|to cry|llorar|chorar|piangere
+houden van|aimer|to love|amar|amar|amare
+vergeten|oublier|to forget|olvidar|esquecer|dimenticare
+onthouden|se souvenir|to remember|recordar|lembrar|ricordare
+bellen|téléphoner|to call|llamar|ligar|telefonare
+sturen|envoyer|to send|enviar|enviar|mandare
+krijgen|recevoir|to receive|recibir|receber|ricevere
+brengen|apporter|to bring|traer|trazer|portare
+dragen|porter|to carry|llevar|levar|indossare
+vallen|tomber|to fall|caer|cair|cadere
+winnen|gagner|to win|ganar|ganhar|vincere
+verliezen|perdre|to lose|perder|perder|perdere
+kiezen|choisir|to choose|elegir|escolher|scegliere
+tellen|compter|to count|contar|contar|contare
+de naam|le nom|the name|el nombre|o nome|il nome
+het adres|l'adresse (f)|the address|la dirección|a morada|l'indirizzo (m)
+het nummer|le numéro|the number|el número|o número|il numero
+de vraag|la question|the question|la pregunta|a pergunta|la domanda
+het antwoord|la réponse|the answer|la respuesta|a resposta|la risposta
+het woord|le mot|the word|la palabra|a palavra|la parola
+de zin|la phrase|the sentence|la frase|a frase|la frase
+de taal|la langue parlée|the language|el idioma|o idioma|la lingua parlata
+de les|la leçon|the lesson|la lección|a lição|la lezione
+het examen|l'examen (m)|the exam|el examen|o exame|l'esame (m)
+de muziek|la musique|the music|la música|a música|la musica
+het lied|la chanson|the song|la canción|a canção|la canzone
+de film|le film|the film|la película|o filme|il film
+het spel|le jeu|the game|el juego|o jogo|il gioco
+de bal|le ballon|the ball|la pelota|a bola|la palla
+de sport|le sport|the sport|el deporte|o desporto|lo sport
+het feest|la fête|the party|la fiesta|a festa|la festa
+de vakantie|les vacances (f)|the holidays|las vacaciones|as férias|le vacanze (f)
+de verjaardag|l'anniversaire (m)|the birthday|el cumpleaños|o aniversário|il compleanno
+de droom|le rêve|the dream|el sueño|o sonho|il sogno
+de liefde|l'amour (m)|the love|el amor|o amor|l'amore (m)
+de vrede|la paix|the peace|la paz|a paz|la pace
+het leven|la vie|the life|la vida|a vida|la vita
+de gezondheid|la santé|the health|la salud|a saúde|la salute
+de pijn|la douleur|the pain|el dolor|a dor|il dolore
+de koorts|la fièvre|the fever|la fiebre|a febre|la febbre
+het medicijn|le médicament|the medicine|el medicamento|o remédio|la medicina
+de tandarts|le dentiste|the dentist|el dentista|o dentista|il dentista
+de prijs|le prix|the price|el precio|o preço|il prezzo
+de munt|la pièce de monnaie|the coin|la moneda|a moeda|la moneta`;
+const UI={"pad": ["Pad", "Parcours", "Path", "Camino", "Percurso", "Percorso"], "speak": ["Spreek", "Parler", "Speak", "Hablar", "Falar", "Parla"], "train": ["Oefen", "Exercices", "Practise", "Practicar", "Praticar", "Esercizi"], "langs": ["Talen", "Langues", "Languages", "Idiomas", "Línguas", "Lingue"], "hello": ["Hallo! Welke taal spreek je?", "Salut ! Quelle langue parles-tu ?", "Hi! Which language do you speak?", "¡Hola! ¿Qué idioma hablas?", "Olá! Que língua falas?", "Ciao! Che lingua parli?"], "native": ["Mijn moedertaal", "Ma langue maternelle", "My native language", "Mi lengua materna", "A minha língua materna", "La mia lingua madre"], "learn": ["Ik wil leren", "Je veux apprendre", "I want to learn", "Quiero aprender", "Quero aprender", "Voglio imparare"], "start": ["Start", "Commencer", "Start", "Empezar", "Começar", "Inizia"], "diff": ["Kies twee verschillende talen", "Choisis deux langues différentes", "Choose two different languages", "Elige dos idiomas distintos", "Escolhe duas línguas diferentes", "Scegli due lingue diverse"], "ready": ["Klaar voor nieuwe woorden?", "Prêt pour de nouveaux mots ?", "Ready for new words?", "¿Listo para palabras nuevas?", "Pronto para palavras novas?", "Pronto per parole nuove?"], "goal": ["Dagdoel", "Objectif du jour", "Daily goal", "Meta diaria", "Objetivo diário", "Obiettivo del giorno"], "streak": ["dagen op rij", "jours de suite", "day streak", "días seguidos", "dias seguidos", "giorni di fila"], "points": ["punten", "points", "points", "puntos", "pontos", "punti"], "words": ["Nieuwe woorden", "Nouveaux mots", "New words", "Palabras nuevas", "Palavras novas", "Parole nuove"], "sent": ["Zinnen spreken", "Dire des phrases", "Speak sentences", "Decir frases", "Dizer frases", "Pronuncia frasi"], "gram": ["Grammatica", "Grammaire", "Grammar", "Gramática", "Gramática", "Grammatica"], "cont": ["Verder leren", "Continuer", "Keep learning", "Seguir", "Continuar", "Continua"], "say": ["Zeg dit", "Dis ceci", "Say this", "Di esto", "Diz isto", "Dillo"], "listen": ["Luister", "Écouter", "Listen", "Escuchar", "Ouvir", "Ascolta"], "slow": ["Traag", "Lentement", "Slow", "Lento", "Devagar", "Lento"], "mic": ["Spreek uit", "Prononcer", "Pronounce", "Pronunciar", "Pronunciar", "Pronuncia"], "next": ["Volgende", "Suivant", "Next", "Siguiente", "Seguinte", "Avanti"], "hearing": ["Ik luister…", "J'écoute…", "Listening…", "Escuchando…", "A ouvir…", "Ti ascolto…"], "great": ["Super uitgesproken!", "Très bien prononcé !", "Great pronunciation!", "¡Muy bien pronunciado!", "Ótima pronúncia!", "Ottima pronuncia!"], "heard": ["Ik hoorde", "J'ai entendu", "I heard", "He oído", "Ouvi", "Ho sentito"], "retry": ["Niet verstaan, probeer opnieuw.", "Pas compris, réessaie.", "Not understood, try again.", "No te entendí, inténtalo otra vez.", "Não percebi, tenta outra vez.", "Non ho capito, riprova."], "allow": ["Geef toegang tot de microfoon.", "Autorise le micro.", "Allow microphone access.", "Permite el micrófono.", "Permite o microfone.", "Consenti l'accesso al microfono."], "nosr": ["Spraakherkenning werkt niet in deze browser. Probeer Chrome.", "Reconnaissance vocale indisponible. Essaie Chrome.", "Speech recognition is unavailable. Try Chrome.", "Reconocimiento de voz no disponible. Prueba Chrome.", "Reconhecimento de voz indisponível. Experimenta o Chrome.", "Riconoscimento vocale non disponibile. Prova Chrome."], "gq": ["Mannelijk of vrouwelijk?", "Masculin ou féminin ?", "Masculine or feminine?", "¿Masculino o femenino?", "Masculino ou feminino?", "Maschile o femminile?"], "dq": ["de of het?", "de ou het ?", "de or het?", "¿de o het?", "de ou het?", "de o het?"], "aq": ["a of an?", "a ou an ?", "a or an?", "¿a o an?", "a ou an?", "a o an?"], "tq": ["Wat is de juiste vertaling?", "Quelle est la bonne traduction ?", "What is the right translation?", "¿Cuál es la traducción correcta?", "Qual é a tradução certa?", "Qual è la traduzione giusta?"], "masc": ["mannelijk", "masculin", "masculine", "masculino", "masculino", "maschile"], "fem": ["vrouwelijk", "féminin", "feminine", "femenino", "feminino", "femminile"], "ok": ["Super, juist!", "Bravo, c'est juste !", "Great, correct!", "¡Genial, correcto!", "Boa, está certo!", "Bravo, è giusto!"], "bad": ["Het juiste antwoord is groen.", "La bonne réponse est en vert.", "The right answer is green.", "La respuesta correcta está en verde.", "A resposta certa está a verde.", "La risposta giusta è in verde."], "learned": ["geleerd", "appris", "learned", "aprendidas", "aprendidas", "imparate"], "wnav": ["Woorden", "Mots", "Words", "Palabras", "Palavras", "Parole"], "story": ["Verhaal", "Histoire", "Story", "Cuento", "História", "Storia"], "today": ["Verhaal van vandaag", "Histoire du jour", "Today's story", "Cuento de hoy", "História de hoje", "Storia di oggi"], "read": ["Lees en luister", "Lire et écouter", "Read and listen", "Leer y escuchar", "Ler e ouvir", "Leggi e ascolta"], "play": ["Afspelen", "Lecture", "Play", "Reproducir", "Reproduzir", "Riproduci"], "tr": ["Toon vertaling", "Voir la traduction", "Show translation", "Ver traducción", "Ver tradução", "Mostra traduzione"], "done": ["Gelezen", "Lu", "Read it", "Leído", "Lido", "Letto"], "game": ["Spel", "Jeux", "Games", "Juegos", "Jogos", "Giochi"], "games": ["Spelletjes", "Jeux", "Games", "Juegos", "Jogos", "Giochi"], "mem": ["Memory", "Memory", "Memory", "Memoria", "Memória", "Memory"], "lg": ["Luisterspel", "Écoute", "Listening", "Escucha", "Escuta", "Ascolto"], "scr": ["Husselen", "Lettres mêlées", "Scramble", "Letras mezcladas", "Letras baralhadas", "Anagramma"], "pairs": ["Zoek de paren", "Trouve les paires", "Find the pairs", "Busca las parejas", "Encontra os pares", "Trova le coppie"], "what": ["Welk woord hoor je?", "Quel mot entends-tu ?", "Which word do you hear?", "¿Qué palabra oyes?", "Que palavra ouves?", "Quale parola senti?"], "order": ["Zet de letters juist", "Remets les lettres en ordre", "Put the letters in order", "Ordena las letras", "Ordena as letras", "Metti in ordine le lettere"], "new": ["Nieuw spel", "Nouvelle partie", "New game", "Nuevo juego", "Novo jogo", "Nuova partita"], "clear": ["Wissen", "Effacer", "Clear", "Borrar", "Apagar", "Cancella"], "voice": ["Stem van Maatje", "Voix de Maatje", "Maatje's voice", "Voz de Maatje", "Voz do Maatje", "Voce di Maatje"], "v0": ["Normaal", "Normale", "Normal", "Normal", "Normal", "Normale"], "v1": ["Muisje", "Petite souris", "Little mouse", "Ratoncito", "Ratinho", "Topolino"], "v2": ["Beer", "Ours", "Bear", "Oso", "Urso", "Orso"], "v3": ["Robot", "Robot", "Robot", "Robot", "Robô", "Robot"], "vocab": ["Woordenschat", "Vocabulaire", "Vocabulary", "Vocabulario", "Vocabulário", "Vocabolario"], "pron": ["Uitspraak", "Prononciation", "Pronunciation", "Pronunciación", "Pronúncia", "Pronuncia"]};
+const ST={"w": [[["De kat en de maan", "Een kat kijkt naar de maan. Ze klimt op het dak. Daar slaapt ze rustig in."], ["Le chat et la lune", "Un chat regarde la lune. Il monte sur le toit. Là, il s'endort tranquillement."], ["The cat and the moon", "A cat looks at the moon. She climbs onto the roof. There she falls asleep peacefully."], ["El gato y la luna", "Un gato mira la luna. Sube al tejado. Allí se duerme tranquilo."], ["O gato e a lua", "Um gato olha para a lua. Sobe ao telhado. Ali adormece tranquilo."], ["Il gatto e la luna", "Un gatto guarda la luna. Sale sul tetto. Lì si addormenta tranquillo."]], [["Vers brood", "Tom gaat naar de bakker. Het brood is nog warm. Hij eet onderweg een stuk."], ["Le pain frais", "Tom va à la boulangerie. Le pain est encore chaud. Il en mange un morceau en route."], ["Fresh bread", "Tom goes to the baker. The bread is still warm. He eats a piece on the way."], ["Pan recién hecho", "Tom va a la panadería. El pan todavía está caliente. Come un trozo por el camino."], ["Pão fresco", "O Tom vai à padaria. O pão ainda está quente. Come um pedaço pelo caminho."], ["Il pane fresco", "Tom va in panetteria. Il pane è ancora caldo. Ne mangia un pezzo per strada."]], [["De rode paraplu", "Het regent in de stad. Anna opent haar rode paraplu. Een oude man mag mee schuilen."], ["Le parapluie rouge", "Il pleut en ville. Anna ouvre son parapluie rouge. Un vieil homme s'abrite avec elle."], ["The red umbrella", "It is raining in town. Anna opens her red umbrella. An old man shelters with her."], ["El paraguas rojo", "Llueve en la ciudad. Ana abre su paraguas rojo. Un anciano se refugia con ella."], ["O guarda-chuva vermelho", "Chove na cidade. A Ana abre o guarda-chuva vermelho. Um senhor idoso abriga-se com ela."], ["L'ombrello rosso", "Piove in città. Anna apre il suo ombrello rosso. Un anziano si ripara con lei."]], [["De verloren sleutel", "Paul zoekt zijn sleutel. Hij kijkt onder het bed. De hond heeft hem in zijn mand."], ["La clé perdue", "Paul cherche sa clé. Il regarde sous le lit. Le chien l'a dans son panier."], ["The lost key", "Paul is looking for his key. He looks under the bed. The dog has it in his basket."], ["La llave perdida", "Pablo busca su llave. Mira debajo de la cama. El perro la tiene en su cesta."], ["A chave perdida", "O Paulo procura a chave. Olha debaixo da cama. O cão tem-na no seu cesto."], ["La chiave persa", "Paolo cerca la chiave. Guarda sotto il letto. Il cane la tiene nella sua cesta."]], [["Een dag aan zee", "De zon schijnt op het strand. De kinderen bouwen een kasteel. Dan neemt een golf het mee."], ["Une journée à la mer", "Le soleil brille sur la plage. Les enfants construisent un château. Puis une vague l'emporte."], ["A day at the sea", "The sun shines on the beach. The children build a castle. Then a wave takes it away."], ["Un día en el mar", "El sol brilla en la playa. Los niños construyen un castillo. Luego una ola se lo lleva."], ["Um dia no mar", "O sol brilha na praia. As crianças constroem um castelo. Depois uma onda leva-o."], ["Un giorno al mare", "Il sole splende sulla spiaggia. I bambini costruiscono un castello. Poi un'onda lo porta via."]], [["De verjaardagstaart", "Vandaag is oma jarig. Lisa bakt een grote taart. Iedereen zingt aan tafel."], ["Le gâteau d'anniversaire", "Aujourd'hui, c'est l'anniversaire de mamie. Lisa prépare un grand gâteau. Tout le monde chante à table."], ["The birthday cake", "Today is grandma's birthday. Lisa bakes a big cake. Everyone sings at the table."], ["La tarta de cumpleaños", "Hoy es el cumpleaños de la abuela. Lisa hace una tarta grande. Todos cantan en la mesa."], ["O bolo de aniversário", "Hoje a avó faz anos. A Lisa faz um bolo grande. Todos cantam à mesa."], ["La torta di compleanno", "Oggi è il compleanno della nonna. Lisa prepara una grande torta. Tutti cantano a tavola."]], [["De trage trein", "De trein heeft vertraging. Marc leest een boek op het perron. Hij mist bijna de trein."], ["Le train en retard", "Le train a du retard. Marc lit un livre sur le quai. Il rate presque le train."], ["The late train", "The train is late. Mark reads a book on the platform. He almost misses the train."], ["El tren con retraso", "El tren lleva retraso. Marcos lee un libro en el andén. Casi pierde el tren."], ["O comboio atrasado", "O comboio está atrasado. O Marco lê um livro no cais. Quase perde o comboio."], ["Il treno in ritardo", "Il treno è in ritardo. Marco legge un libro sul binario. Quasi perde il treno."]], [["De kleine tuin", "Eva plant een bloem. Elke ochtend geeft ze water. Na een week komt er een bij."], ["Le petit jardin", "Eva plante une fleur. Chaque matin, elle l'arrose. Après une semaine, une abeille arrive."], ["The little garden", "Eva plants a flower. Every morning she waters it. After a week a bee arrives."], ["El pequeño jardín", "Eva planta una flor. Cada mañana la riega. Después de una semana llega una abeja."], ["O pequeno jardim", "A Eva planta uma flor. Todas as manhãs rega-a. Passada uma semana chega uma abelha."], ["Il piccolo giardino", "Eva pianta un fiore. Ogni mattina lo annaffia. Dopo una settimana arriva un'ape."]], [["Op de markt", "De markt is vol mensen. Sara koopt rode appels. De verkoper geeft haar een peer cadeau."], ["Au marché", "Le marché est plein de monde. Sara achète des pommes rouges. Le vendeur lui offre une poire."], ["At the market", "The market is full of people. Sara buys red apples. The seller gives her a free pear."], ["En el mercado", "El mercado está lleno de gente. Sara compra manzanas rojas. El vendedor le regala una pera."], ["No mercado", "O mercado está cheio de gente. A Sara compra maçãs vermelhas. O vendedor oferece-lhe uma pera."], ["Al mercato", "Il mercato è pieno di gente. Sara compra mele rosse. Il venditore le regala una pera."]], [["De nieuwe buur", "Er komt een nieuwe buurman. Hij heeft veel dozen. We helpen hem en drinken samen koffie."], ["Le nouveau voisin", "Un nouveau voisin arrive. Il a beaucoup de cartons. Nous l'aidons et prenons un café ensemble."], ["The new neighbour", "A new neighbour arrives. He has many boxes. We help him and have coffee together."], ["El nuevo vecino", "Llega un nuevo vecino. Tiene muchas cajas. Le ayudamos y tomamos café juntos."], ["O novo vizinho", "Chega um novo vizinho. Ele tem muitas caixas. Ajudamo-lo e tomamos café juntos."], ["Il nuovo vicino", "Arriva un nuovo vicino. Ha molte scatole. Lo aiutiamo e beviamo un caffè insieme."]]], "p": [[["Het is een zonnige ochtend.", "C'est un matin ensoleillé.", "It is a sunny morning.", "Es una mañana soleada.", "É uma manhã de sol.", "È una mattina di sole."], ["Het regent al de hele dag.", "Il pleut depuis ce matin.", "It has been raining all day.", "Llueve desde la mañana.", "Chove desde manhã.", "Piove da stamattina."], ["De nacht is stil en helder.", "La nuit est calme et claire.", "The night is quiet and clear.", "La noche es tranquila y clara.", "A noite está calma e clara.", "La notte è calma e limpida."], ["Het is koud en het sneeuwt.", "Il fait froid et il neige.", "It is cold and snowing.", "Hace frío y nieva.", "Está frio e neva.", "Fa freddo e nevica."], ["De wind waait hard vandaag.", "Le vent souffle fort aujourd'hui.", "The wind is blowing hard today.", "Hoy sopla mucho viento.", "Hoje o vento sopra forte.", "Oggi il vento soffia forte."], ["Het is een warme zomeravond.", "C'est une chaude soirée d'été.", "It is a warm summer evening.", "Es una cálida tarde de verano.", "É uma noite quente de verão.", "È una calda sera d'estate."], ["Het is zondag en niemand heeft haast.", "C'est dimanche et personne n'est pressé.", "It is Sunday and nobody is in a hurry.", "Es domingo y nadie tiene prisa.", "É domingo e ninguém tem pressa.", "È domenica e nessuno ha fretta."], ["Er hangt mist boven de velden.", "Il y a du brouillard sur les champs.", "There is fog over the fields.", "Hay niebla sobre los campos.", "Há nevoeiro sobre os campos.", "C'è nebbia sui campi."]], [["Nina wandelt in het park.", "Nina se promène dans le parc.", "Nina is walking in the park.", "Nina pasea por el parque.", "A Nina passeia no parque.", "Nina passeggia nel parco."], ["Hugo fietst naar het dorp.", "Hugo va au village à vélo.", "Hugo cycles to the village.", "Hugo va al pueblo en bicicleta.", "O Hugo vai à aldeia de bicicleta.", "Hugo va in paese in bicicletta."], ["Opa zit in zijn tuin.", "Papi est assis dans son jardin.", "Grandpa is sitting in his garden.", "El abuelo está sentado en su jardín.", "O avô está sentado no jardim.", "Il nonno è seduto in giardino."], ["Emma werkt in de keuken.", "Emma travaille dans la cuisine.", "Emma is working in the kitchen.", "Emma trabaja en la cocina.", "A Emma trabalha na cozinha.", "Emma lavora in cucina."], ["Leo wacht aan het station.", "Leo attend à la gare.", "Leo is waiting at the station.", "Leo espera en la estación.", "O Leo espera na estação.", "Leo aspetta alla stazione."], ["Julia leest in de bibliotheek.", "Julia lit à la bibliothèque.", "Julia is reading in the library.", "Julia lee en la biblioteca.", "A Julia lê na biblioteca.", "Julia legge in biblioteca."], ["De bakker opent zijn winkel.", "Le boulanger ouvre sa boutique.", "The baker opens his shop.", "El panadero abre su tienda.", "O padeiro abre a loja.", "Il panettiere apre il negozio."]], [["Plots klinkt er mooie muziek.", "Soudain, on entend une belle musique.", "Suddenly there is beautiful music.", "De repente suena una música bonita.", "De repente ouve-se uma bela música.", "All'improvviso si sente una bella musica."], ["Dan verschijnt een kleine hond.", "Puis un petit chien apparaît.", "Then a little dog appears.", "Entonces aparece un perro pequeño.", "Então aparece um cão pequeno.", "Poi appare un piccolo cane."], ["Even later valt er een brief op de grond.", "Un peu plus tard, une lettre tombe par terre.", "A little later a letter falls on the floor.", "Poco después cae una carta al suelo.", "Pouco depois cai uma carta no chão.", "Poco dopo una lettera cade per terra."], ["Opeens gaat de telefoon.", "Tout à coup, le téléphone sonne.", "All at once the phone rings.", "De pronto suena el teléfono.", "De repente toca o telefone.", "A un tratto squilla il telefono."], ["Dan komt een oude vriendin voorbij.", "Puis une vieille amie passe par là.", "Then an old friend walks by.", "Entonces pasa una vieja amiga.", "Então passa uma velha amiga.", "Poi passa una vecchia amica."], ["Plots ligt daar een gouden munt.", "Soudain, une pièce d'or est là.", "Suddenly a gold coin is lying there.", "De repente hay una moneda de oro.", "De repente aparece uma moeda de ouro.", "All'improvviso c'è una moneta d'oro."], ["Dan vliegt een blauwe vogel naar binnen.", "Puis un oiseau bleu entre en volant.", "Then a blue bird flies in.", "Entonces entra volando un pájaro azul.", "Então entra a voar um pássaro azul.", "Poi entra volando un uccello blu."]], [["Het wordt een heel fijne dag.", "La journée devient très agréable.", "It turns into a lovely day.", "Se convierte en un día estupendo.", "Torna-se um dia muito bom.", "Diventa una bellissima giornata."], ["Iedereen begint te lachen.", "Tout le monde se met à rire.", "Everyone starts to laugh.", "Todos empiezan a reír.", "Todos começam a rir.", "Tutti cominciano a ridere."], ["Daarna volgt een kop warme thee.", "Ensuite vient une tasse de thé chaud.", "Afterwards there is a cup of hot tea.", "Después llega una taza de té caliente.", "Depois vem uma chávena de chá quente.", "Poi arriva una tazza di tè caldo."], ["Niemand zal dit snel vergeten.", "Personne ne l'oubliera de sitôt.", "Nobody will forget this soon.", "Nadie lo olvidará pronto.", "Ninguém vai esquecer isto tão cedo.", "Nessuno lo dimenticherà presto."], ["Morgen wacht een nieuw avontuur.", "Demain, une nouvelle aventure attend.", "Tomorrow a new adventure awaits.", "Mañana espera una nueva aventura.", "Amanhã espera uma nova aventura.", "Domani aspetta una nuova avventura."]]], "t": ["Een verrassing", "Une surprise", "A surprise", "Una sorpresa", "Uma surpresa", "Una sorpresa"], "n": [["Nina", "Nina", "Nina", "Nina", "Nina", "Nina"], ["Hugo", "Hugo", "Hugo", "Hugo", "Hugo", "Hugo"], ["Opa", "Papi", "Grandpa", "El abuelo", "O avô", "Il nonno"], ["Emma", "Emma", "Emma", "Emma", "Emma", "Emma"], ["Leo", "Leo", "Leo", "Leo", "Leo", "Leo"], ["Julia", "Julia", "Julia", "Julia", "Julia", "Julia"], ["De bakker", "Le boulanger", "The baker", "El panadero", "O padeiro", "Il panettiere"]]};
+const LANGS={nl:["Nederlands","nl-NL",0],fr:["Français","fr-FR",1],en:["English","en-GB",2],es:["Español","es-ES",3],pt:["Português","pt-PT",4],it:["Italiano","it-IT",5]};
+const WORDS=RAW.split("\n").map(l=>l.split("|"));
+const T={nl:["Waar is {}?","Ik zie {}.","Hier is {}."],fr:["Où est {} ?","Je vois {}.","Voici {}."],en:["Where is {}?","I see {}.","Here is {}."],es:["¿Dónde está {}?","Veo {}.","Aquí está {}."],pt:["Onde está {}?","Eu vejo {}.","Aqui está {}."],it:["Dov'è {}?","Vedo {}.","Ecco {}."]};
+const PL={fr:/^les /,es:/^(los|las) /,pt:/^(os|as) /,it:/^(i|gli|le) /};
+const VOICES=[[1,.9],[1.9,1.05],[.5,.75],[.1,.85]];
 let S={};try{S=JSON.parse(localStorage.getItem("taalmaatje"))||{}}catch(e){}
+if(S.from==="br")S.from="pt";if(S.to==="br")S.to="pt";if(S.from===S.to)S.set=false;
 const save=()=>{try{localStorage.setItem("taalmaatje",JSON.stringify(S))}catch(e){}};
-const day=(d=0)=>new Date(Date.now()-d*864e5).toLocaleDateString("sv");
+const day=(d=0)=>{const x=new Date();x.setDate(x.getDate()-d);return x.toLocaleDateString("sv")};
+const dayNr=()=>Math.round(Date.parse(day())/864e5);
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const t=k=>UI[k][LANGS[S.from||"nl"][2]];
 const clean=w=>w.replace(/ \([mf]\)/,"");
 const txt=(i,l)=>clean(WORDS[i][LANGS[l][2]]);
-function prog(){S.p=S.p||{};const p=S.p[S.to]=S.p[S.to]||{n:0,day:"",score:0};if(p.day!==day()){p.streak=p.day===day(1)?(p.streak||1)+1:1;p.day=day();p.n=Math.min(p.n+5,WORDS.length);p.d=[0,0,0];save()}p.d=p.d||[0,0,0];p.streak=p.streak||1;return p}
-const GOAL=[5,5,5];
+function prog(){S.p=S.p||{};const p=S.p[S.to]=S.p[S.to]||{n:0,day:"",score:0};if(p.day!==day()){p.streak=p.day===day(1)?(p.streak||1)+1:1;p.day=day();p.n=Math.min(p.n+5,WORDS.length);p.d=[0,0,0,0,0];save()}p.d=p.d||[];for(let i=0;i<5;i++)p.d[i]=p.d[i]||0;p.streak=p.streak||1;return p}
+const GOAL=[5,5,5,1,1];
 function mark(k){const p=prog();p.d[k]++;p.score+=10;save()}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const mascot=s=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true" style="flex-shrink:0"><path d="M50 8C24 8 8 25 8 47c0 12 5 21 13 28l-4 18 20-9c4 1 8 2 13 2 26 0 42-17 42-39S76 8 50 8z" fill="#ffcf33" stroke="#23134d" stroke-width="4"/><circle cx="37" cy="43" r="7" fill="#23134d"/><circle cx="65" cy="43" r="7" fill="#23134d"/><circle cx="39" cy="41" r="2" fill="#fff"/><circle cx="67" cy="41" r="2" fill="#fff"/><path d="M36 60q15 16 30 0" fill="none" stroke="#23134d" stroke-width="5" stroke-linecap="round"/></svg>`;
+const logo=s=>`<img class="logo" src="icon-192.png" alt="Taalmaatje" width="${s}" height="${s}">`;
 const bar=v=>`<div class="bar"><i style="width:${Math.min(v,1)*100}%"></i></div>`;
-let idx=0,sIdx=0,rec,tab;
-let voices=[],utter;
+let idx=0,sIdx=0,rec,utter,queue=0,gameTab="mem",voices=[];
 const loadVoices=()=>{if(window.speechSynthesis)voices=speechSynthesis.getVoices()};
 loadVoices();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=loadVoices;
-const NOTTS=["Geen geluid. Controleer het mediavolume, open de app in Chrome of Safari en installeer de stem voor deze taal.","Pas de son. Vérifie le volume média, ouvre l'app dans Chrome ou Safari et installe la voix de cette langue.","No sound. Check media volume, open the app in Chrome or Safari and install the voice for this language.","Sin sonido. Revisa el volumen multimedia, abre la app en Chrome o Safari e instala la voz de este idioma.","Sem som. Verifica o volume multimédia, abre a app no Chrome ou Safari e instala a voz desta língua.","Sem som. Verifique o volume de mídia, abra o app no Chrome ou Safari e instale a voz deste idioma."];
-function say(x,rate=.9){const warn=()=>{const f=$("#fb");if(f)f.textContent="🔇 "+NOTTS[LANGS[S.from][2]]};
-if(!window.speechSynthesis){warn();return}loadVoices();
-const c=LANGS[S.to][1],low=v=>v.lang.replace("_","-").toLowerCase();
+const NOTTS=["Geen geluid. Controleer het volume en de stem voor deze taal op je toestel.","Pas de son. Vérifie le volume et la voix de cette langue.","No sound. Check the volume and the voice for this language.","Sin sonido. Revisa el volumen y la voz de este idioma.","Sem som. Verifica o volume e a voz desta língua.","Nessun suono. Controlla il volume e la voce di questa lingua."];
+function stop(){queue++;utter=null;if(window.speechSynthesis)speechSynthesis.cancel()}
+function say(list,slow,onPart){list=[].concat(list);const warn=()=>{const f=$("#fb");if(f)f.textContent="🔇 "+NOTTS[LANGS[S.from][2]]};
+if(!window.speechSynthesis){warn();return}stop();loadVoices();const id=queue,c=LANGS[S.to][1],low=v=>v.lang.replace("_","-").toLowerCase();
 const v=voices.find(v=>low(v)===c.toLowerCase())||voices.find(v=>low(v).startsWith(c.slice(0,2)));
-let started=false;const u=utter=new SpeechSynthesisUtterance(x);u.lang=c;u.rate=rate;u.volume=1;if(v)u.voice=v;
-u.onstart=()=>{started=true};u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")warn()};
-const play=()=>{speechSynthesis.resume();speechSynthesis.speak(u);setTimeout(()=>{if(!started&&utter===u)warn()},3000)};
-if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(play,150)}else play()}
+const [pitch,rate]=slow?[1,.5]:VOICES[S.voice||0];let started=false;
+const part=i=>{if(id!==queue||i>=list.length){if(onPart&&id===queue)onPart(-1);return}const u=utter=new SpeechSynthesisUtterance(list[i]);u.lang=c;u.pitch=pitch;u.rate=rate;if(v)u.voice=v;
+u.onstart=()=>{started=true;if(onPart&&id===queue)onPart(i)};u.onend=()=>part(i+1);u.onerror=e=>{if(id===queue&&e.error!=="canceled"&&e.error!=="interrupted")warn()};speechSynthesis.resume();speechSynthesis.speak(u)};
+setTimeout(()=>{if(id===queue)part(0)},150);setTimeout(()=>{if(id===queue&&!started)warn()},3500)}
 const norm=s=>s.toLowerCase().replace(/[.,!?¿¡;:]/g,"").replace(/’/g,"'").replace(/\s+/g," ").trim();
 function listen(target,done){const R=window.SpeechRecognition||window.webkitSpeechRecognition,f=$("#fb");
 if(!R){f.textContent=t("nosr");return}
@@ -597,37 +600,73 @@ const h=alts[0].split(" ");f.textContent="";want.split(" ").forEach(w=>{const s=
 const d=document.createElement("div");d.textContent=t("heard")+": “"+alts[0]+"”";f.append(d)};
 rec.onerror=e=>{got=true;f.textContent=t(e.error==="not-allowed"?"allow":"retry")};
 rec.onend=()=>{if(!got)f.textContent=t("retry")};rec.start()}
-function lesson(target,source,count,k,next){$("#app").innerHTML=`${bar(count[0]/count[1])}<div class="hi" style="justify-content:center">${mascot(90)}<span>${count[0]} / ${count[1]}</span></div><div class="card">${t("say")}<div class="word">${target}</div>${source}</div><div class="row"><button class="alt" id="a">🔊 ${t("listen")}</button><button class="alt" id="b">🐢 ${t("slow")}</button></div><button class="go mic" id="c" aria-label="${t("mic")}">🎤</button><div class="fb" id="fb" aria-live="polite"></div><button id="n">${t("next")} →</button>`;
+const audioBtns=()=>`<div class="row"><button class="alt" id="a">🔊 ${t("listen")}</button><button class="alt" id="b">🐢 ${t("slow")}</button></div>`;
+function lesson(target,source,count,k,next){$("#app").innerHTML=`${bar(count[0]/count[1])}<div class="hi" style="justify-content:center">${logo(100)}<span>${count[0]} / ${count[1]}</span></div><div class="card"><span class="gold">${t("say")}</span><div class="word">${target}</div>${source}</div>${audioBtns()}<button class="mic" id="c" aria-label="${t("mic")}">🎤</button><div class="fb" id="fb" aria-live="polite"></div><button id="n">${t("next")} →</button>`;
 let counted=false;const done=()=>{if(!counted){counted=true;mark(k)}};
-$("#a").onclick=()=>say(target);$("#b").onclick=()=>say(target,.5);$("#c").onclick=()=>{utter=null;if(window.speechSynthesis)speechSynthesis.cancel();listen(target,done)};
-$("#n").onclick=()=>{done();next()}}
+$("#a").onclick=()=>say(target);$("#b").onclick=()=>say(target,true);$("#c").onclick=()=>{stop();listen(target,done)};$("#n").onclick=()=>{done();next()}}
 function words(){const p=prog(),start=Math.floor((p.n-1)/5)*5,len=p.n-start,k=idx%len,i=start+k;lesson(txt(i,S.to),txt(i,S.from),[k+1,len],0,()=>{idx++;go("w")})}
 const isNoun=i=>/^(de|het) /.test(WORDS[i][0]);
-const nounsUpTo=n=>[...Array(n).keys()].filter(i=>isNoun(i)&&!PLUR.test(WORDS[i][LANGS[S.to][2]])&&!PLUR.test(WORDS[i][LANGS[S.from][2]]));
-function sentences(){const p=prog(),n=nounsUpTo(p.n),seed=Math.floor(Date.parse(day())/864e5),k=sIdx%5,i=n[(seed*7+k*3)%n.length],x=(seed+k)%3,f=l=>T[l][x].replace("{}",txt(i,l));lesson(f(S.to),f(S.from),[k+1,5],1,()=>{sIdx++;go("s")})}
-function gender(raw,l){if(/\(m\)/.test(raw))return 0;if(/\(f\)/.test(raw))return 1;return {nl:{de:0,het:1},fr:{le:0,la:1},es:{el:0,la:1,los:0,las:1},pt:{o:0,a:1,os:0,as:1},br:{o:0,a:1,os:0,as:1}}[l][raw.split(" ")[0]]}
+const plural=(i,l)=>PL[l]&&PL[l].test(WORDS[i][LANGS[l][2]]);
+const nounsUpTo=n=>[...Array(n).keys()].filter(i=>isNoun(i)&&!plural(i,S.to)&&!plural(i,S.from));
+function sentences(){const p=prog(),n=nounsUpTo(p.n),k=sIdx%5,i=n[(dayNr()*7+k*3)%n.length],x=(dayNr()+k)%3,f=l=>T[l][x].replace("{}",txt(i,l));lesson(f(S.to),f(S.from),[k+1,5],1,()=>{sIdx++;go("s")})}
+function gender(raw,l){if(/\(m\)/.test(raw))return 0;if(/\(f\)/.test(raw))return 1;return {nl:{de:0,het:1},fr:{le:0,la:1},es:{el:0,la:1,los:0,las:1},pt:{o:0,a:1,os:0,as:1},it:{il:0,lo:0,i:0,gli:0,la:1,le:1}}[l][raw.split(" ")[0]]}
+const BARE={nl:/^(de|het) /,fr:/^(le |la |les |l')/,en:/^the /,es:/^(el|la|los|las) /,pt:/^(o|a|os|as) /,it:/^(il |lo |la |i |gli |le |l')/};
 const UNCOUNT=/^the (bread|water|milk|cheese|meat|coffee|money|snow|rain|rice|butter|sugar|salt|pepper|oil|honey|chocolate|tea|beer|juice|air|ice|sand|grass|weather|garlic|blood|skin|music|health|peace|love|fog|fire|soap|paper|wine)$/;
 function question(){const p=prog(),all=[...Array(p.n).keys()],n=nounsUpTo(p.n),i=n[Math.random()*n.length|0],l=S.to,raw=WORDS[i][LANGS[l][2]];
-if(Math.random()<.6){const bare=clean(raw).replace(/^(the |de |het |le |la |les |el |las |los |o |a |os |as |l')/,"");
+if(Math.random()<.6){const bare=clean(raw).replace(BARE[l],"");
 if(l==="en"){if(!UNCOUNT.test(raw)&&!/(glasses|scissors|stairs|trousers|holidays)$/.test(raw))return{q:t("aq"),w:bare,o:["a","an"],c:/^hour/.test(bare)||(/^[aeiou]/.test(bare)&&!/^uni/.test(bare))?1:0}}
-else{const c=gender(raw,l),sw=txt(i,S.from);if(c!==undefined)return{q:t(l==="nl"?"dq":"gq"),w:bare,sub:sw,o:l==="nl"?["de","het"]:[t("masc"),t("fem")],c}}}
-const j=all[Math.random()*all.length|0],o=[j];for(const x of shuffle([...all])){if(o.length>3)break;if(o.every(y=>txt(y,l)!==txt(x,l)))o.push(x)}shuffle(o);return{q:t("tq"),w:txt(j,S.from),o:o.map(x=>txt(x,l)),c:o.indexOf(j)}}
-function quiz(){const p=prog(),q=question();
-$("#app").innerHTML=`${bar(p.d[2]/5)}<h2>${q.q}</h2><div class="card"><div class="word">${q.w}</div>${q.sub||""}</div>${q.o.map((o,i)=>`<button class="alt opt" data-i="${i}">${o}</button>`).join("")}<div id="res"></div>`;
-$$(".opt").forEach(b=>b.onclick=()=>{const a=$$(".opt");a.forEach(x=>x.disabled=true);const ok=+b.dataset.i===q.c;if(ok)mark(2);else b.className="no opt";a[q.c].className="ok opt";$("#res").innerHTML=`<div class="card hi">${mascot(70)}<span>${t(ok?"ok":"bad")}</span></div><button id="n" style="margin-top:14px">${t("next")} →</button>`;$("#n").onclick=quiz})}
-function home(){const p=prog(),done=p.d.map((v,i)=>v>=GOAL[i]),cur=done.indexOf(false),keys=["words","sent","gram"],tabs=["w","s","q"];
-$("#app").innerHTML=`<div class="pills"><b>${LANGS[S.to][0]}</b><b>🔥 ${p.streak} ${t("streak")}</b></div><div class="card hi">${mascot(90)}<span>${t("ready")}</span></div><div class="card">${t("goal")}: ${done.filter(Boolean).length}/3${bar(done.filter(Boolean).length/3)}<p style="margin-top:8px">⭐ ${p.score} ${t("points")} · ${p.n}/${WORDS.length} ${t("learned")}</p></div>${keys.map((k,i)=>`<button class="step ${done[i]?"done":i===cur?"cur":""}" data-g="${tabs[i]}" style="padding-left:${[10,60,30][i]}px"><i>${done[i]?"✓":i+1}</i><span>${t(k)}<small>${Math.min(p.d[i],5)}/5</small></span></button>`).join("")}<button class="go" data-g="${tabs[Math.max(cur,0)]}">${t("cont")}</button>`;
+else{const c=gender(raw,l);if(c!==undefined)return{q:t(l==="nl"?"dq":"gq"),w:bare,sub:txt(i,S.from),o:l==="nl"?["de","het"]:[t("masc"),t("fem")],c}}}
+const j=all[Math.random()*all.length|0],o=pick(j,all,l,4);return{q:t("tq"),w:txt(j,S.from),o:o.map(x=>txt(x,l)),c:o.indexOf(j)}}
+function pick(j,all,l,n){const o=[j];for(const x of shuffle([...all])){if(o.length>=n)break;if(o.every(y=>txt(y,l)!==txt(x,l)))o.push(x)}return shuffle(o)}
+function choices(q,after){$$(".opt").forEach(b=>b.onclick=()=>{const a=$$(".opt");a.forEach(x=>x.disabled=true);const ok=+b.dataset.i===q.c;if(!ok)b.className="no opt";a[q.c].className="ok opt";$("#res").innerHTML=`<div class="card">${t(ok?"ok":"bad")}</div><button id="n" style="margin-top:12px">${t("next")} →</button>`;after(ok)})}
+const opts=o=>o.map((x,i)=>`<button class="alt opt" data-i="${i}">${x}</button>`).join("");
+function quiz(){const p=prog(),q=question();$("#app").innerHTML=`${bar(p.d[2]/5)}<h2>${q.q}</h2><div class="card"><div class="word">${q.w}</div>${q.sub||""}</div>${opts(q.o)}<div id="res"></div>`;choices(q,ok=>{if(ok)mark(2);$("#n").onclick=()=>go("q")})}
+function storyOf(d){const L=Object.keys(LANGS),cycle=((d%1e6)+1e6)%1e6,first=S.first||(S.first=day()),age=cycle-Math.round(Date.parse(first)/864e5);
+if(age>=0&&age<ST.w.length){const b=ST.w[age];return Object.fromEntries(L.map((l,i)=>[l,{title:b[i][0],s:b[i][1].match(/[^.!?]+[.!?]+/g).map(x=>x.trim())}]))}
+// samengesteld: 8*7*7*5 = 1960 unieke combinaties
+const total=ST.p.reduce((a,p)=>a*p.length,1);let n=(cycle*601)%total;const ch=ST.p.map(p=>{const r=p[n%p.length];n=Math.floor(n/p.length);return r});
+return Object.fromEntries(L.map((l,i)=>[l,{title:ST.t[i]+": "+ST.n[ST.p[1].indexOf(ch[1])][i],s:ch.map(r=>r[i])}]))}
+function story(){const s=storyOf(dayNr()),a=s[S.to],b=s[S.from];save();
+$("#app").innerHTML=`<div class="gold">${t("today")} · ${new Date().toLocaleDateString(LANGS[S.from][1],{day:"numeric",month:"long"})}</div><h1>${a.title}</h1><div class="card text">${a.s.map((x,i)=>`<span data-s="${i}">${x}</span>`).join(" ")}</div><div class="row"><button id="a">▶ ${t("play")}</button><button class="alt" id="b">🐢 ${t("slow")}</button></div><div class="fb" id="fb"></div><button class="alt" id="tr">${t("tr")}</button><div class="card text" id="x" hidden><b>${b.title}</b><br>${b.s.join(" ")}</div><button id="d">✓ ${t("done")}</button>`;
+const hl=i=>$$("[data-s]").forEach(e=>e.className=+e.dataset.s===i?"on":"");
+$("#a").onclick=()=>say(a.s,false,hl);$("#b").onclick=()=>say(a.s,true,hl);$$("[data-s]").forEach(e=>e.onclick=()=>say(a.s[+e.dataset.s]));
+$("#tr").onclick=()=>{$("#x").hidden=!$("#x").hidden};$("#d").onclick=()=>{if(!prog().d[3])mark(3);go("h")}}
+const pool=()=>[...Array(Math.max(prog().n,15)).keys()];
+function win(){if(!prog().d[4])mark(4);else{prog().score+=10;save()}}
+function games(){$("#app").innerHTML=`<h1>${t("games")}</h1><div class="g3">${["mem","lg","scr"].map(k=>`<button class="${gameTab===k?"sel":"alt"}" data-t="${k}">${t(k)}</button>`).join("")}</div><div id="gm" style="display:flex;flex-direction:column;gap:12px"></div>`;
+$$("[data-t]").forEach(b=>b.onclick=()=>{gameTab=b.dataset.t;go("g")});({mem:memory,lg:listening,scr:scramble})[gameTab]()}
+function memory(){const ids=[];for(const i of shuffle(pool())){if(ids.length===6)break;if(ids.every(j=>txt(i,S.to)!==txt(j,S.to)&&txt(i,S.from)!==txt(j,S.from)))ids.push(i)}
+const cards=shuffle(ids.flatMap(i=>[{i,x:txt(i,S.to),to:1},{i,x:txt(i,S.from)}]));let open=[],found=0,lock=false;
+$("#gm").innerHTML=`<div class="card">${t("pairs")} · <span id="c">0</span> / 6</div><div class="g3 cards">${cards.map((c,k)=>`<button class="alt" data-c="${k}">?</button>`).join("")}</div><div class="fb" id="fb"></div><button id="r">${t("new")}</button>`;
+$("#r").onclick=()=>go("g");const els=$$("[data-c]");
+els.forEach(b=>b.onclick=()=>{const k=+b.dataset.c;if(lock||open.includes(k)||b.disabled)return;b.textContent=cards[k].x;b.className="sel";if(cards[k].to)say(cards[k].x);open.push(k);if(open.length<2)return;const[x,y]=open;
+if(cards[x].i===cards[y].i){els[x].className=els[y].className="ok";els[x].disabled=els[y].disabled=true;open=[];$("#c").textContent=++found;if(found===6){win();$("#fb").textContent="🏆 "+t("ok")}}
+else{lock=true;setTimeout(()=>{[x,y].forEach(j=>{els[j].textContent="?";els[j].className="alt"});open=[];lock=false},1100)}})}
+let streakL=0;
+function listening(){const all=pool(),j=all[Math.random()*all.length|0],o=pick(j,all,S.to,4),q={c:o.indexOf(j)};
+$("#gm").innerHTML=`<div class="card">${t("what")}</div>${audioBtns()}<div class="fb" id="fb"></div>${opts(o.map(i=>txt(i,S.from)))}<div id="res"></div>`;
+$("#a").onclick=()=>say(txt(j,S.to));$("#b").onclick=()=>say(txt(j,S.to),true);say(txt(j,S.to));choices(q,ok=>{streakL=ok?streakL+1:0;if(streakL===5){win();streakL=0}$("#n").onclick=()=>go("g")})}
+function scramble(){const c=pool().filter(i=>{const w=txt(i,S.to).replace(BARE[S.to],"");return /^\p{L}{3,10}$/u.test(w)}),i=c[Math.random()*c.length|0],w=txt(i,S.to).replace(BARE[S.to],"").toLowerCase();
+let L=shuffle([...w]);if(L.join("")===w)L.reverse();let typed=[];
+const draw=()=>{const a=typed.map(k=>L[k]).join(""),full=a.length===w.length,ok=a===w;
+$("#gm").innerHTML=`<div class="card">${t("order")}<div class="gold">${txt(i,S.from)}</div><div class="word">${a||"…"}</div></div><div class="g3">${L.map((x,k)=>`<button class="alt" data-l="${k}" ${typed.includes(k)?"disabled style='opacity:.25'":""}>${x}</button>`).join("")}</div><div class="fb" id="fb">${full?t(ok?"ok":"retry"):""}</div><button class="alt" id="w">${t("clear")}</button><button id="r">${t("new")}</button>`;
+$$("[data-l]").forEach(b=>b.onclick=()=>{typed.push(+b.dataset.l);draw();if(typed.length===w.length&&typed.map(k=>L[k]).join("")===w){win();say(txt(i,S.to))}});$("#w").onclick=()=>{typed=[];draw()};$("#r").onclick=()=>go("g")};draw()}
+function home(){const p=prog(),done=p.d.map((v,i)=>v>=GOAL[i]),n=done.filter(Boolean).length,s=storyOf(dayNr())[S.to];save();
+const tile=(v,e,k,i)=>`<button class="tile" data-g="${v}"><i>${done[i]?"✅":e}</i>${t(k)}<small>${Math.min(p.d[i],GOAL[i])}/${GOAL[i]}</small></button>`;
+$("#app").innerHTML=`<div class="hi">${logo(70)}<div style="flex:1">${LANGS[S.to][0]}<div style="font-size:.85rem">🔥 ${p.streak} ${t("streak")}</div></div><div class="card gold" style="padding:8px 12px">⭐ ${p.score}</div></div><div class="card">${t("goal")}: ${n}/5${bar(n/5)}<small>${p.n}/${WORDS.length} ${t("learned")}</small></div><div class="card hero"><div>${done[3]?"✅ ":""}${t("today")}</div><h2>${s.title}</h2><button data-g="v">${t("read")}</button></div><div class="g2">${tile("w","📚","vocab",0)}${tile("s","🎤","pron",1)}${tile("q","🧩","gram",2)}${tile("g","🎮","games",4)}</div>`;
 $$("[data-g]").forEach(b=>b.onclick=()=>go(b.dataset.g))}
-function settings(){S.from=S.from||"nl";S.to=S.to||"fr";const chips=(key,cls)=>`<div class="grid ${cls}">${Object.entries(LANGS).map(([k,l])=>`<button data-k="${key}" data-v="${k}" class="${S[key]===k?"sel":""}" aria-pressed="${S[key]===k}">${l[0]}</button>`).join("")}</div>`;
-$("#app").innerHTML=`<div class="hi">${mascot(80)}<span>${t("hello")}</span></div><h3>${t("native")}</h3>${chips("from","")}<h3>${t("learn")}</h3>${chips("to","t")}<div class="fb">${S.from===S.to?t("diff"):""}</div><button class="go" id="go">${t("start")}</button>`;
-$$("[data-v]").forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.v;S.set=false;save();go("i")});
+function settings(){S.from=S.from||"nl";S.to=S.to||"it";const chips=(key,list)=>`<div class="g3">${list.map(([v,l])=>`<button data-k="${key}" data-v="${v}" class="${String(S[key]||0)===String(v)?"sel":"alt"}" aria-pressed="${String(S[key]||0)===String(v)}">${l}</button>`).join("")}</div>`;
+const L=Object.entries(LANGS).map(([k,l])=>[k,l[0]]);
+$("#app").innerHTML=`<div class="center">${logo(180)}</div><div class="card">${t("hello")}</div><h3>${t("native")}</h3>${chips("from",L)}<h3>${t("learn")}</h3>${chips("to",L)}<h3>${t("voice")}</h3><div class="g2">${[0,1,2,3].map(i=>`<button data-k="voice" data-v="${i}" class="${(S.voice||0)===i?"sel":"alt"}">${["🙂","🐭","🐻","🤖"][i]} ${t("v"+i)}</button>`).join("")}</div><div class="fb" id="fb">${S.from===S.to?t("diff"):""}</div><button id="go">${t("start")}</button>`;
+$$("[data-v]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,y=scrollY;S[k]=k==="voice"?+b.dataset.v:b.dataset.v;if(S.from===S.to)S.set=false;save();go("i");scrollTo(0,y);if(k==="voice"&&S.from!==S.to)say(txt(5,S.to))});
 $("#go").onclick=()=>{if(S.from===S.to)return;S.set=true;save();idx=sIdx=0;go("h")}}
-const VIEWS={h:home,w:words,s:sentences,q:quiz,i:settings},NAV=[["h","🏠","pad"],["w","📚","wnav"],["s","💬","speak"],["q","🧩","train"],["i","🌍","langs"]];
-function go(v){if(rec){rec.onend=rec.onerror=rec.onresult=null;rec.abort()}const ready=S.set!==false&&LANGS[S.from]&&LANGS[S.to]&&S.from!==S.to;if(!ready)v="i";tab=v;S.from=S.from||"nl";
-document.documentElement.lang=LANGS[S.from][1];document.body.className={w:"w",s:"w",q:"q",i:"i"}[v]||"";
+const VIEWS={h:home,w:words,s:sentences,q:quiz,v:story,g:games,i:settings},NAV=[["h","🏠","pad"],["s","🎤","speak"],["v","📖","story"],["g","🎮","game"],["i","🌍","langs"]];
+function go(v){if(rec){rec.onend=rec.onerror=rec.onresult=null;rec.abort()}stop();const ready=S.set&&LANGS[S.from]&&LANGS[S.to]&&S.from!==S.to;if(!ready)v="i";S.from=LANGS[S.from]?S.from:"nl";
+document.documentElement.lang=S.from;
 $("#nav").innerHTML=ready?NAV.map(([k,e,n])=>`<button data-n="${k}" class="${k===v?"on":""}">${e}<br>${t(n)}</button>`).join(""):"";
 $$("[data-n]").forEach(b=>b.onclick=()=>go(b.dataset.n));VIEWS[v]();scrollTo(0,0)}
 go("h");
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
 </script>
 </body>
 </html>
